@@ -10,7 +10,7 @@ INFO: Set listening socket to non blocking
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38638 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:52116 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -85,7 +85,7 @@ INFO: Retrieved 1 events
 INFO: Ready fd: 6
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
-INFO: Payload: 2374972976
+INFO: Payload: 2270717568
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
 INFO: header size: 8
@@ -94,15 +94,14 @@ INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
-INFO: Retrieved 1 events
+INFO: Retrieved 2 events
 INFO: Ready fd: 6
 INFO: Client disconnected fd=6
 INFO: Removed element from reactor loop successfully
 INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (client disconnected)
-INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38652 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:52126 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -218,15 +217,14 @@ INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
-INFO: Retrieved 1 events
+INFO: Retrieved 2 events
 INFO: Ready fd: 6
 INFO: Client disconnected fd=6
 INFO: Removed element from reactor loop successfully
 INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (client disconnected)
-INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38654 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:52134 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -251,7 +249,7 @@ INFO: Grew read ring buffer cap=65536 fd=6
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 8, stream: 0, flags: 0, payload_len: 50000
 INFO: Packet validated
-INFO: Payload: 2374977200
+INFO: Payload: 2270717616
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
@@ -266,7 +264,7 @@ INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (client disconnected)
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38664 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:52136 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -307,7 +305,7 @@ INFO: Ready fd: 6
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 8, stream: 1, flags: 0, payload_len: 17
 INFO: Packet validated
-INFO: Payload: 2374968928
+INFO: Payload: 2270712656
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
 INFO: header size: 8
@@ -321,9 +319,6 @@ INFO: Ready fd: 6
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 7, stream: 1, flags: 0, payload_len: 0
 INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 0, stream_id: 1, flags: 0, payload_len: 0
-INFO: Retrieved 1 events
-INFO: Ready fd: 6
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
 INFO: Client disconnected fd=6
@@ -332,7 +327,7 @@ INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (client disconnected)
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38672 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:56262 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -355,7 +350,7 @@ INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (protocol error)
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38688 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:56270 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -378,7 +373,7 @@ INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (protocol error)
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38700 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:56284 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -401,7 +396,7 @@ INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (protocol error)
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38714 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:56292 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -424,35 +419,43 @@ INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (protocol error)
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38728 at fd: 6
+INFO: Connection to client established for client ip: 127.0.0.1:56304 at fd: 6
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38742 at fd: 7
+INFO: Connection to client established for client ip: 127.0.0.1:56316 at fd: 7
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38754 at fd: 8
-INFO: Added element to reactor loop successfully
-INFO: Connection to client established for client ip: 127.0.0.1:38760 at fd: 9
+INFO: Connection to client established for client ip: 127.0.0.1:56330 at fd: 8
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38774 at fd: 10
-INFO: Added element to reactor loop successfully
-INFO: Connection to client established for client ip: 127.0.0.1:38782 at fd: 11
+INFO: Connection to client established for client ip: 127.0.0.1:56342 at fd: 9
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38792 at fd: 12
-INFO: Added element to reactor loop successfully
-INFO: Connection to client established for client ip: 127.0.0.1:38804 at fd: 13
+INFO: Connection to client established for client ip: 127.0.0.1:56350 at fd: 10
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 5
-INFO: Connection to client established for client ip: 127.0.0.1:38810 at fd: 14
+INFO: Connection to client established for client ip: 127.0.0.1:56366 at fd: 11
 INFO: Added element to reactor loop successfully
-INFO: Connection to client established for client ip: 127.0.0.1:38818 at fd: 15
+INFO: Retrieved 1 events
+INFO: Ready fd: 5
+INFO: Connection to client established for client ip: 127.0.0.1:56372 at fd: 12
+INFO: Added element to reactor loop successfully
+INFO: Retrieved 1 events
+INFO: Ready fd: 5
+INFO: Connection to client established for client ip: 127.0.0.1:56380 at fd: 13
+INFO: Added element to reactor loop successfully
+INFO: Retrieved 1 events
+INFO: Ready fd: 5
+INFO: Connection to client established for client ip: 127.0.0.1:56384 at fd: 14
+INFO: Added element to reactor loop successfully
+INFO: Retrieved 1 events
+INFO: Ready fd: 5
+INFO: Connection to client established for client ip: 127.0.0.1:56398 at fd: 15
 INFO: Added element to reactor loop successfully
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -462,8 +465,6 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
-INFO: Retrieved 1 events
-INFO: Ready fd: 6
 INFO: Retrieved 3 events
 INFO: Ready fd: 7
 WARN: Buffer full or uninitialized
@@ -479,6 +480,8 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
+INFO: Ready fd: 6
+INFO: Retrieved 7 events
 INFO: Ready fd: 9
 WARN: Buffer full or uninitialized
 INFO: Read ring buffer allocated cap=4096 fd=9
@@ -486,7 +489,6 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
-INFO: Retrieved 4 events
 INFO: Ready fd: 7
 INFO: Ready fd: 10
 WARN: Buffer full or uninitialized
@@ -496,8 +498,6 @@ INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
 INFO: Ready fd: 8
-INFO: Ready fd: 9
-INFO: Retrieved 5 events
 INFO: Ready fd: 11
 WARN: Buffer full or uninitialized
 INFO: Read ring buffer allocated cap=4096 fd=11
@@ -512,7 +512,6 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
-INFO: Ready fd: 10
 INFO: Ready fd: 13
 WARN: Buffer full or uninitialized
 INFO: Read ring buffer allocated cap=4096 fd=13
@@ -520,6 +519,7 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
+INFO: Retrieved 7 events
 INFO: Ready fd: 14
 WARN: Buffer full or uninitialized
 INFO: Read ring buffer allocated cap=4096 fd=14
@@ -527,7 +527,6 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
-INFO: Retrieved 5 events
 INFO: Ready fd: 15
 WARN: Buffer full or uninitialized
 INFO: Read ring buffer allocated cap=4096 fd=15
@@ -535,11 +534,13 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 1, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 2, stream_id: 0, flags: 0, payload_len: 0
+INFO: Ready fd: 9
+INFO: Ready fd: 10
 INFO: Ready fd: 11
 INFO: Ready fd: 12
 INFO: Ready fd: 13
+INFO: Retrieved 2 events
 INFO: Ready fd: 14
-INFO: Retrieved 1 events
 INFO: Ready fd: 15
 INFO: Retrieved 1 events
 INFO: Ready fd: 6
@@ -547,77 +548,82 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
-INFO: Retrieved 2 events
-INFO: Ready fd: 7
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
+INFO: Retrieved 1 events
 INFO: Ready fd: 6
-INFO: Retrieved 4 events
+INFO: Retrieved 1 events
+INFO: Ready fd: 7
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
+INFO: Retrieved 2 events
 INFO: Ready fd: 8
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
 INFO: Ready fd: 7
+INFO: Retrieved 3 events
 INFO: Ready fd: 9
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
-INFO: Ready fd: 10
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
-INFO: Retrieved 6 events
-INFO: Ready fd: 11
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
 INFO: Ready fd: 8
-INFO: Ready fd: 12
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
-INFO: Ready fd: 13
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
-INFO: Ready fd: 9
 INFO: Ready fd: 10
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
 INFO: Retrieved 5 events
 INFO: Ready fd: 11
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
+INFO: Ready fd: 9
+INFO: Ready fd: 12
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
+INFO: Ready fd: 10
+INFO: Ready fd: 13
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
+INFO: Retrieved 5 events
 INFO: Ready fd: 14
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
+INFO: Ready fd: 11
+INFO: Ready fd: 15
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
 INFO: Ready fd: 12
 INFO: Ready fd: 13
-INFO: Ready fd: 15
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 5, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 6, stream_id: 1, flags: 0, payload_len: 0
 INFO: Retrieved 2 events
 INFO: Ready fd: 14
 INFO: Ready fd: 15
-INFO: Retrieved 8 events
+INFO: Retrieved 1 events
 INFO: Ready fd: 6
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
+INFO: Retrieved 2 events
 INFO: Ready fd: 7
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
+INFO: Ready fd: 6
+INFO: Retrieved 5 events
 INFO: Ready fd: 8
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
@@ -633,49 +639,49 @@ INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
+INFO: Ready fd: 7
 INFO: Ready fd: 11
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
+INFO: Retrieved 8 events
 INFO: Ready fd: 12
 INFO: header size: 8
 INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
 INFO: Packet validated
 INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
-INFO: Ready fd: 13
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
-INFO: Retrieved 10 events
-INFO: Ready fd: 14
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
-INFO: Ready fd: 15
-INFO: header size: 8
-INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
-INFO: Packet validated
-INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
-INFO: Ready fd: 6
-INFO: Ready fd: 7
 INFO: Ready fd: 8
 INFO: Ready fd: 9
+INFO: Ready fd: 13
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
 INFO: Ready fd: 10
+INFO: Ready fd: 14
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
 INFO: Ready fd: 11
+INFO: Ready fd: 15
+INFO: header size: 8
+INFO: magic: 22409, ver: 1, type: 3, stream: 0, flags: 0, payload_len: 0
+INFO: Packet validated
+INFO: Response packet: magic: 22409, version 1, type: 4, stream_id: 0, flags: 0, payload_len: 0
+INFO: Retrieved 4 events
 INFO: Ready fd: 12
 INFO: Ready fd: 13
-INFO: Retrieved 2 events
 INFO: Ready fd: 14
 INFO: Ready fd: 15
-INFO: Retrieved 8 events
+INFO: Retrieved 1 events
 INFO: Ready fd: 6
 INFO: Client disconnected fd=6
 INFO: Removed element from reactor loop successfully
 INFO: Removed connection from manager successfully
 INFO: Closed connection fd=6 (client disconnected)
+INFO: Retrieved 4 events
 INFO: Ready fd: 7
 INFO: Client disconnected fd=7
 INFO: Removed element from reactor loop successfully
@@ -696,6 +702,7 @@ INFO: Client disconnected fd=10
 INFO: Removed element from reactor loop successfully
 INFO: Removed connection from manager successfully
 INFO: Closed connection fd=10 (client disconnected)
+INFO: Retrieved 5 events
 INFO: Ready fd: 11
 INFO: Client disconnected fd=11
 INFO: Removed element from reactor loop successfully
@@ -711,7 +718,6 @@ INFO: Client disconnected fd=13
 INFO: Removed element from reactor loop successfully
 INFO: Removed connection from manager successfully
 INFO: Closed connection fd=13 (client disconnected)
-INFO: Retrieved 2 events
 INFO: Ready fd: 14
 INFO: Client disconnected fd=14
 INFO: Removed element from reactor loop successfully

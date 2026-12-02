@@ -41,6 +41,8 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt)
         case VR_PROTO_ESTABILISHED:
         {
             response = calloc(1, sizeof(vr_packet_t));
+            if (response == NULL)
+                return NULL;
             response->header.flags = VR_FLAG_NONE;
             response->header.magic = VR_MAGIC;
             response->header.stream_id = pkt->header.stream_id;
@@ -53,23 +55,31 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt)
                     break;
                 }
                 case VR_PKT_STREAM_OPEN: {
+                    // uint8_t can represent at most 255 active streams.
+                    if (conn->active_streams >= UINT8_MAX) {
+                        response->header.type = VR_PKT_ERROR;
+                        response->header.payload_len = 0;
+                        break;
+                    }
                     uint64_t idx = -1;
                     uint8_t offset = 0;
+                    // Find the first available bit in the stream bitmap.
                     for (offset = 0; offset < 4; offset++)
                     {
                         if (conn->streams_bitmap[offset] == ULLONG_MAX)
                             continue;
-                        idx = __builtin_ctzll(~(conn->streams_bitmap[offset]));
+                    
+                        idx = __builtin_ctzll(~conn->streams_bitmap[offset]);
                         break;
                     }
-                    if (idx == (uint64_t)-1) 
+                    if (idx == (uint64_t)-1)
                     {
                         response->header.type = VR_PKT_ERROR;
-                        response->payload = 0;
+                        response->header.payload_len = 0;
                     }
-                    else 
+                    else
                     {
-                        conn->streams_bitmap[offset] |= 1ULL << idx;
+                        conn->streams_bitmap[offset] |= (1ULL << idx);
                         conn->active_streams++;
                         response->header.type = VR_PKT_STREAM_OPEN_ACK;
                         response->header.stream_id = 64 * offset + idx;
@@ -78,17 +88,30 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt)
                     break;
                 }
                 case VR_PKT_STREAM_CLOSE: {
-                    uint8_t bitmap_idx = pkt->header.stream_id / 64;
-                    uint8_t bitmap_offset = pkt->header.stream_id % 64;
-                    uint64_t bit_neg = 1ULL << bitmap_offset;
-                    conn->streams_bitmap[bitmap_idx] &= ~(bit_neg);
+                    uint8_t stream_id = pkt->header.stream_id;
+                    uint8_t bitmap_idx = stream_id / 64;
+                    uint8_t bitmap_offset = stream_id % 64;
+                    uint64_t mask = 1ULL << bitmap_offset;
+                    // The default stream (ID 0) must remain open.
+                    if (stream_id == 0)
+                    {
+                        response->header.type = VR_PKT_ERROR;
+                        response->header.payload_len = 0;
+                        break;
+                    }
+                    // Reject attempts to close streams that aren't open.
+                    if (!(conn->streams_bitmap[bitmap_idx] & mask))
+                    {
+                        response->header.type = VR_PKT_ERROR;
+                        response->header.payload_len = 0;
+                        break;
+                    }
+                    // Close the stream and update accounting.
+                    conn->streams_bitmap[bitmap_idx] &= ~mask;
                     conn->active_streams--;
+                    // Successful close currently has no acknowledgement.
                     free(response);
                     response = NULL;
-                    if (conn->active_streams == 0)
-                    {
-                        conn->proto_state = VR_PROTO_CLOSED;
-                    }
                     break;
                 }
                 case VR_PKT_PUBLISH: {
@@ -104,6 +127,7 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt)
                 default: {
                     response->header.type = VR_PKT_ERROR;
                     response->header.payload_len = 0;
+                    break;
                 }
             }
             break;

@@ -21,11 +21,11 @@ typedef enum
 typedef struct
 {
     uint8_t *data;
+    vr_connection_ring_buf_state_t state;
     uint32_t capacity;
     uint32_t count;
     uint16_t read_pos;
     uint16_t write_pos;
-    uint8_t state;
 } vr_connection_ring_buf_t;
 
 typedef enum
@@ -33,7 +33,7 @@ typedef enum
     VR_CONN_RING_BUF_READ,
     VR_CONN_RING_BUF_WRITE
 }
-vr_connection_ring_buf_type_t;
+vr_connection_ring_buf_type_t; //unused for now, it is replaced with two separate buffers, kept for future use
 
 typedef enum
 {
@@ -58,7 +58,7 @@ typedef struct vr_connection
     vr_connection_ring_buf_t write_buf;
     vr_parser_t parser;
     vr_protocol_state_t proto_state;
-    uint8_t active_streams;
+    uint16_t active_streams; //0 is the default stream, 1-255 are user streams
     uint64_t streams_bitmap[4]; // bitmask for checking if stream is assigned
 } vr_connection_t;
 
@@ -82,12 +82,15 @@ uint32_t vr_conn_ring_buf_size(vr_connection_ring_buf_t *buf);
 uint32_t vr_conn_ring_buf_free(vr_connection_ring_buf_t *buf);
 bool vr_conn_ring_buf_empty(vr_connection_ring_buf_t *buf);
 bool vr_conn_ring_buf_full(vr_connection_ring_buf_t *buf);
+
 vr_result_t vr_conn_ring_buf_push(vr_connection_ring_buf_t *buf, uint8_t data);
 vr_result_t vr_conn_ring_buf_pop(vr_connection_ring_buf_t *buf, uint8_t *data);
 vr_result_t vr_conn_ring_buf_grow(vr_connection_ring_buf_t *buf);
+
 uint32_t vr_conn_ring_buf_contiguous_read(vr_connection_ring_buf_t *buf, uint8_t **data);
 vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t count);
 vr_result_t vr_conn_ring_buf_peek_n(vr_connection_ring_buf_t *buf, uint8_t *out, uint32_t len);
+
 uint32_t vr_conn_ring_buf_contiguous_write(vr_connection_ring_buf_t *buf, uint8_t **data);
 vr_result_t vr_conn_ring_buf_commit(vr_connection_ring_buf_t *buf, uint32_t count);
 vr_result_t vr_conn_ring_buf_reserve(vr_connection_ring_buf_t *buf, uint32_t needed);

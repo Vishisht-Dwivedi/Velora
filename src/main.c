@@ -31,7 +31,13 @@ int main()
     vr_reactor_t reactor;
     int port = 22409;
     vr_connection_manager_t manager;
-    vr_connection_manager_init(&manager, VR_MAX_CONNECTIONS);
+    //intialize connection manager with max conns
+    if (vr_connection_manager_init(&manager, VR_MAX_CONNECTIONS) != VR_SUCCESS)
+        return 1;
+
     vr_reactor_loop(&reactor, &manager, port);
+    
+    //destroy connection manager and free all conns
+    vr_connection_manager_destroy(&manager);
     vr_log_close();
 }

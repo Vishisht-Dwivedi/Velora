@@ -1,7 +1,7 @@
 #include "velora/reactor.h"
 
 volatile sig_atomic_t running_status = RUNNING;
-
+//initialise reactor object
 vr_result_t vr_reactor_create(vr_reactor_t *reactor)
 {
     if (reactor == NULL)
@@ -9,6 +9,7 @@ vr_result_t vr_reactor_create(vr_reactor_t *reactor)
         vr_log(VR_LOG_ERROR, "NULL reactor passed");
         return VR_ERROR;
     }
+    //create epoll fd
     int e_fd = epoll_create1(EPOLL_CLOEXEC);
     if (e_fd == -1)
     {
@@ -24,7 +25,7 @@ vr_result_t vr_reactor_create(vr_reactor_t *reactor)
     vr_log(VR_LOG_INFO, "epoll fd created: %d", e_fd);
     return VR_SUCCESS;
 }
-
+//destroy reactor object
 vr_result_t vr_reactor_destroy(vr_reactor_t *reactor)
 {
     if (reactor == NULL)
@@ -41,7 +42,7 @@ vr_result_t vr_reactor_destroy(vr_reactor_t *reactor)
     vr_log(VR_LOG_INFO, "Closed epoll file descriptor");
     return VR_SUCCESS;
 }
-
+//add event to reactor
 vr_result_t vr_reactor_add(vr_reactor_t *reactor, vr_connection_t *conn, u_int32_t events)
 {
     if (reactor == NULL)
@@ -61,7 +62,7 @@ vr_result_t vr_reactor_add(vr_reactor_t *reactor, vr_connection_t *conn, u_int32
     vr_log(VR_LOG_INFO, "Added element to reactor loop successfully");
     return VR_SUCCESS;
 }
-
+//retrieve events from reactor
 vr_result_t vr_reactor_wait(vr_reactor_t *reactor, int timeout)
 {
     if (reactor == NULL)
@@ -85,7 +86,7 @@ vr_result_t vr_reactor_wait(vr_reactor_t *reactor, int timeout)
     vr_log(VR_LOG_INFO, "Retrieved %d events", res);
     return VR_SUCCESS;
 }
-
+//remove from reactor
 vr_result_t vr_reactor_remove(vr_reactor_t *reactor, vr_connection_t *conn)
 {
     if (reactor == NULL)
@@ -450,6 +451,7 @@ static vr_result_t reactor_bootstrap_listener(vr_reactor_t *reactor, int port, v
     *out_listen_fd = listen_fd;
     return VR_SUCCESS;
 }
+
 static void reactor_shutdown(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *listener_conn, int listen_fd)
 {
     while (manager->count > 0)

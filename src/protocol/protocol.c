@@ -68,7 +68,6 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt)
                     {
                         if (conn->streams_bitmap[offset] == ULLONG_MAX)
                             continue;
-                    
                         idx = __builtin_ctzll(~conn->streams_bitmap[offset]);
                         break;
                     }

@@ -119,7 +119,14 @@ static void reactor_close_connection(vr_reactor_t *reactor, vr_connection_manage
     }
 }
 
-static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *response)
+typedef enum
+{
+    VR_ENQ_OK,      /* serialized into the write ring; response freed */
+    VR_ENQ_NOSPACE, /* write ring at max and full; response NOT freed, retry later */
+    VR_ENQ_ERROR    /* unrecoverable; response freed */
+} vr_enqueue_status_t;
+
+static vr_enqueue_status_t reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *response)
 {
     if (conn == NULL || response == NULL)
     {
@@ -129,7 +136,7 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
             free(response->payload);
             free(response);
         }
-        return false;
+        return VR_ENQ_ERROR;
     }
     size_t packet_size = VR_HDR_SIZE + response->header.payload_len;
     //The wire format has a uint16_t payload length, so the maximum possible packet is 8 + 65535 = 65543 bytes.
@@ -138,17 +145,23 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         vr_log(VR_LOG_ERROR, "Response packet size exceeds ring-buffer API limit: %zu", packet_size);
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
     /*
      * Reserve the COMPLETE packet before touching the write ring.
      */
     if (vr_conn_ring_buf_reserve(&conn->write_buf, (uint32_t)packet_size) == VR_ERROR)
     {
+        if (conn->write_buf.capacity >= VR_CONNECTION_BUFFER_MAX_SIZE)
+        {
+            /* Backpressure, not failure: the peer is not draining its responses.
+             * The response is NOT freed; the caller keeps it and retries later. */
+            return VR_ENQ_NOSPACE;
+        }
         vr_log(VR_LOG_ERROR, "Failed to reserve write ring space for response (%zu bytes)", packet_size);
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
 
     uint8_t *region1 = NULL;
@@ -160,7 +173,7 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         vr_log(VR_LOG_ERROR, "Write ring reserved successfully but no writable region exists");
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
     //Entire serialized packet fits in one physical ring region. Serialize directly into the final destination.
     if (region1_len >= packet_size)
@@ -171,11 +184,11 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
             vr_log(VR_LOG_ERROR, "Write ring commit failed on contiguous response");
             free(response->payload);
             free(response);
-            return false;
+            return VR_ENQ_ERROR;
         }
         free(response->payload);
         free(response);
-        return true;
+        return VR_ENQ_OK;
     }
     uint32_t first_part = region1_len;
     if (first_part > packet_size)
@@ -187,7 +200,7 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         vr_log(VR_LOG_ERROR, "Invalid wrapped response calculation");
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
     uint8_t *serialized = malloc(packet_size);
     if (serialized == NULL)
@@ -195,7 +208,7 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         vr_perror("Failed to allocate response staging buffer");
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
     vr_packet_serialize(response, serialized);
     memcpy(region1, serialized, first_part);
@@ -206,7 +219,7 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         free(serialized);
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
 
     uint8_t *region2 = NULL;
@@ -223,7 +236,7 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         free(serialized);
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
     memcpy(region2, serialized + first_part, remaining);
     if (vr_conn_ring_buf_commit(&conn->write_buf, remaining) == VR_ERROR)
@@ -232,12 +245,12 @@ static bool reactor_enqueue_response(vr_connection_t *conn, vr_packet_t *respons
         free(serialized);
         free(response->payload);
         free(response);
-        return false;
+        return VR_ENQ_ERROR;
     }
     free(serialized);
     free(response->payload);
     free(response);
-    return true;
+    return VR_ENQ_OK;
 }
 
 static bool reactor_drain_writes(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn)
@@ -274,91 +287,196 @@ static bool reactor_drain_writes(vr_reactor_t *reactor, vr_connection_manager_t 
     }
     return false;
 }
-static bool reactor_drain_reads(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn)
+/* Max bytes read from one connection per wakeup, so a flooding client cannot
+ * monopolise the loop. When hit, the fd is re-armed (see reactor_handle_client_event). */
+#ifndef VR_READ_BUDGET_BYTES
+#define VR_READ_BUDGET_BYTES (256 * 1024)
+#endif
+
+typedef enum
+{
+    VR_READ_DRAINED,   /* recv() returned EAGAIN: kernel buffer is empty */
+    VR_READ_RING_FULL, /* ring is at max capacity and full: parse before reading more */
+    VR_READ_BUDGET,    /* per-wakeup budget exhausted: kernel may still hold data */
+    VR_READ_CLOSED     /* connection was closed (and freed) */
+} vr_read_status_t;
+
+/* Read from the socket into the ring until EAGAIN, ring-full or budget exhaustion.
+ * Never leaves the loop with unread data unless it reports RING_FULL or BUDGET. */
+static vr_read_status_t reactor_read_some(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, size_t *budget)
 {
     int fd = conn->net_conn.fd;
     while (true)
     {
+        if (*budget == 0)
+            return VR_READ_BUDGET;
         ssize_t len = vr_socket_recv_ring_buf(fd, &conn->read_buf, 0);
         if (len == 0)
         {
             vr_log(VR_LOG_INFO, "Client disconnected fd=%d", fd);
             reactor_close_connection(reactor, manager, conn, "client disconnected");
-            return true;
+            return VR_READ_CLOSED;
         }
-        if (len == -1)
+        if (len > 0)
         {
-            if (errno == EAGAIN || errno == EWOULDBLOCK)
-                break;
-            if (errno == ENOBUFS)
+            *budget = ((size_t)len >= *budget) ? 0 : *budget - (size_t)len;
+            continue;
+        }
+        if (errno == EAGAIN || errno == EWOULDBLOCK)
+            return VR_READ_DRAINED;
+        if (errno == ENOBUFS)
+        {
+            if (conn->read_buf.state == VR_CONN_RING_BUF_UNALLOC)
             {
-                if (conn->read_buf.state == VR_CONN_RING_BUF_UNALLOC)
+                if (vr_conn_ring_buf_init(&conn->read_buf) == VR_ERROR)
                 {
-                    if (vr_conn_ring_buf_init(&conn->read_buf) == VR_ERROR)
-                        break;
-                    vr_log(VR_LOG_INFO, "Read ring buffer allocated cap=%u fd=%d", conn->read_buf.capacity, fd);
-                    continue;
+                    reactor_close_connection(reactor, manager, conn, "read buffer allocation failed");
+                    return VR_READ_CLOSED;
                 }
-                if (vr_conn_ring_buf_grow(&conn->read_buf) == VR_ERROR)
-                {
-                    vr_log(VR_LOG_ERROR, "Read buffer at max capacity, cannot grow further fd=%d", fd);
-                    break;
-                }
-                vr_log(VR_LOG_INFO, "Grew read ring buffer cap=%u fd=%d", conn->read_buf.capacity, fd);
+                vr_log(VR_LOG_INFO, "Read ring buffer allocated cap=%u fd=%d", conn->read_buf.capacity, fd);
                 continue;
             }
-            vr_perror("Socket read failed");
-            reactor_close_connection(reactor, manager, conn, "read error");
-            return true;
+            if (conn->read_buf.capacity >= VR_CONNECTION_BUFFER_MAX_SIZE)
+                return VR_READ_RING_FULL;
+            if (vr_conn_ring_buf_grow(&conn->read_buf) == VR_ERROR)
+            {
+                reactor_close_connection(reactor, manager, conn, "read buffer growth failed");
+                return VR_READ_CLOSED;
+            }
+            vr_log(VR_LOG_INFO, "Grew read ring buffer cap=%u fd=%d", conn->read_buf.capacity, fd);
+            continue;
         }
+        vr_perror("Socket read failed");
+        reactor_close_connection(reactor, manager, conn, "read error");
+        return VR_READ_CLOSED;
     }
-    return false;
 }
-static void reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, bool *closed)
+
+/* Parse and handle every complete packet in the ring.
+ * Returns true if it stopped early because the write ring is full; the
+ * unsent response is parked in conn->pending_response and retried first. */
+static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, bool *closed)
 {
     int fd = conn->net_conn.fd;
+    if (conn->pending_response != NULL)
+    {
+        vr_enqueue_status_t st = reactor_enqueue_response(conn, conn->pending_response);
+        if (st == VR_ENQ_NOSPACE)
+            return true;
+        conn->pending_response = NULL; /* enqueue freed it (OK or ERROR) */
+        if (st == VR_ENQ_ERROR)
+        {
+            reactor_close_connection(reactor, manager, conn, "response enqueue failed");
+            *closed = true;
+            return false;
+        }
+    }
     while (true)
     {
         vr_packet_t pkt = {0};
         vr_result_t parsed = vr_parser_poll(&conn->parser, conn, &pkt);
         if (parsed == VR_EMPTY)
-            break;
+            return false;
         if (parsed == VR_ERROR)
         {
             vr_log(VR_LOG_WARN, "Protocol violation on fd=%d", fd);
             reactor_close_connection(reactor, manager, conn, "protocol error");
             *closed = true;
-            return;
+            return false;
         }
         vr_packet_t *response = vr_protocol_handle_packet(conn, &pkt);
         free(pkt.payload);
         if (response == NULL)
             continue;
-        if (!reactor_enqueue_response(conn, response))
+        vr_enqueue_status_t st = reactor_enqueue_response(conn, response);
+        if (st == VR_ENQ_NOSPACE)
         {
-            vr_log(VR_LOG_WARN, "Failed to enqueue response for fd=%d, deferring remaining packets", fd);
-            break;
+            vr_log(VR_LOG_WARN, "Write ring full on fd=%d, parking response and pausing parse", fd);
+            conn->pending_response = response;
+            return true;
+        }
+        if (st == VR_ENQ_ERROR)
+        {
+            reactor_close_connection(reactor, manager, conn, "response enqueue failed");
+            *closed = true;
+            return false;
         }
     }
-    if (!vr_conn_ring_buf_empty(&conn->write_buf))
+}
+
+/* Interleave read and parse until the kernel buffer is empty. Parsing before
+ * (re)reading is what frees ring space; without it a full ring would leave
+ * unread bytes in the kernel and edge-triggered epoll would never wake us again.
+ * Sets *rearm when the budget was hit so the caller re-arms the fd. */
+static void reactor_service_reads(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, bool *closed, bool *rearm)
+{
+    size_t budget = VR_READ_BUDGET_BYTES;
+    while (true)
     {
-        vr_reactor_modify(reactor, conn, EPOLLIN | EPOLLOUT | EPOLLET);
+        vr_read_status_t status = reactor_read_some(reactor, manager, conn, &budget);
+        if (status == VR_READ_CLOSED)
+        {
+            *closed = true;
+            return;
+        }
+        bool blocked = reactor_process_packets(reactor, manager, conn, closed);
+        if (*closed)
+            return;
+        if (blocked)
+        {
+            /* Write ring is full. Resume (read + parse) when EPOLLOUT drains it. */
+            conn->rx_pending = true;
+            return;
+        }
+        if (status == VR_READ_DRAINED)
+        {
+            conn->rx_pending = false;
+            return;
+        }
+        if (status == VR_READ_BUDGET)
+        {
+            conn->rx_pending = false;
+            *rearm = true;
+            return;
+        }
+        /* VR_READ_RING_FULL: parsing should have freed space; if it did not, stop. */
+        if (vr_conn_ring_buf_full(&conn->read_buf))
+        {
+            conn->rx_pending = true;
+            return;
+        }
     }
 }
+
 static void reactor_handle_client_event(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, uint32_t events)
 {
     bool closed = false;
+    bool rearm = false;
     if (events & EPOLLOUT)
     {
         closed = reactor_drain_writes(reactor, manager, conn);
     }
-    if (!closed && (events & EPOLLIN))
+    if (closed)
+        return;
+    if ((events & EPOLLIN) || conn->rx_pending)
     {
-        closed = reactor_drain_reads(reactor, manager, conn);
+        reactor_service_reads(reactor, manager, conn, &closed, &rearm);
     }
-    if (!closed)
+    else
     {
-        reactor_process_packets(reactor, manager, conn, &closed);
+        if (reactor_process_packets(reactor, manager, conn, &closed))
+            conn->rx_pending = true;
+    }
+    if (closed)
+        return;
+    if (!vr_conn_ring_buf_empty(&conn->write_buf))
+    {
+        vr_reactor_modify(reactor, conn, EPOLLIN | EPOLLOUT | EPOLLET);
+    }
+    else if (rearm)
+    {
+        /* EPOLL_CTL_MOD re-evaluates readiness, so leftover kernel data raises a fresh event. */
+        vr_reactor_modify(reactor, conn, EPOLLIN | EPOLLET);
     }
 }
 

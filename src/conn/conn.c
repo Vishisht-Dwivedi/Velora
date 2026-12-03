@@ -20,6 +20,11 @@ vr_result_t vr_connection_manager_destroy(vr_connection_manager_t *manager)
     {
         free(manager->slots[i]->read_buf.data);
         free(manager->slots[i]->write_buf.data);
+        if (manager->slots[i]->pending_response != NULL)
+        {
+            free(manager->slots[i]->pending_response->payload);
+            free(manager->slots[i]->pending_response);
+        }
         free(manager->slots[i]);
     }
     free(manager->slots);
@@ -75,6 +80,11 @@ vr_result_t vr_connection_destroy(vr_connection_manager_t *manager, vr_connectio
     }
     free(conn->read_buf.data);
     free(conn->write_buf.data);
+    if (conn->pending_response != NULL)
+    {
+        free(conn->pending_response->payload);
+        free(conn->pending_response);
+    }
     free(conn);
     manager->count--;
     vr_log(VR_LOG_INFO, "Removed connection from manager successfully");

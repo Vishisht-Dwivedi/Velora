@@ -58,6 +58,10 @@ typedef struct vr_connection
     vr_connection_ring_buf_t write_buf;
     vr_parser_t parser;
     vr_protocol_state_t proto_state;
+    //true while the reactor stopped reading before EAGAIN (ring full / response blocked),
+    //so unread kernel data may exist that edge-triggered epoll will not announce again
+    bool rx_pending;
+    vr_packet_t *pending_response; //response parked while the write ring is full
     uint16_t active_streams; //0 is the default stream, 1-255 are user streams
     uint64_t streams_bitmap[4]; // bitmask for checking if stream is assigned
 } vr_connection_t;

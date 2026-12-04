@@ -373,8 +373,8 @@ static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager
     }
     while (true)
     {
-        vr_packet_t pkt = {0};
-        vr_result_t parsed = vr_parser_poll(&conn->parser, conn, &pkt);
+        vr_packet_view_t view = {0};
+        vr_result_t parsed = vr_parser_poll_view(&conn->parser, conn, &view);
         if (parsed == VR_EMPTY)
             return false;
         if (parsed == VR_ERROR)
@@ -384,8 +384,21 @@ static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager
             *closed = true;
             return false;
         }
-        vr_packet_t *response = vr_protocol_handle_packet(conn, &pkt);
-        free(pkt.payload);
+        //The view borrows the read ring. It is consumed synchronously here
+        //its released before anything else can touch the read ring. */
+        vr_packet_t *response = vr_protocol_handle_packet(conn, &view);
+        if (vr_parser_release_view(&conn->parser, conn, &view) == VR_ERROR)
+        {
+            vr_log(VR_LOG_ERROR, "Failed to release packet view on fd=%d", fd);
+            if (response != NULL)
+            {
+                free(response->payload);
+                free(response);
+            }
+            reactor_close_connection(reactor, manager, conn, "packet view release failed");
+            *closed = true;
+            return false;
+        }
         if (response == NULL)
             continue;
         vr_enqueue_status_t st = reactor_enqueue_response(conn, response);
@@ -404,10 +417,8 @@ static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager
     }
 }
 
-/* Interleave read and parse until the kernel buffer is empty. Parsing before
- * (re)reading is what frees ring space; without it a full ring would leave
- * unread bytes in the kernel and edge-triggered epoll would never wake us again.
- * Sets *rearm when the budget was hit so the caller re-arms the fd. */
+// Interleave read and parse until the kernel buffer is empty.
+//Sets *rearm when the budget was hit so the caller re-arms the fd. */
 static void reactor_service_reads(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, bool *closed, bool *rearm)
 {
     size_t budget = VR_READ_BUDGET_BYTES;

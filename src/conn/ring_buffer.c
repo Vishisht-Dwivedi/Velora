@@ -69,6 +69,11 @@ vr_result_t vr_conn_ring_buf_pop(vr_connection_ring_buf_t *buf, uint8_t *data)
 {
     if(buf->count == 0)
         return VR_ERROR;
+    if (buf->pinned)
+    {
+        vr_log(VR_LOG_ERROR, "pop refused: read bytes are pinned by an outstanding packet view");
+        return VR_ERROR;
+    }
     buf->count--;
     *data = buf->data[buf->read_pos];
     buf->read_pos = (buf->read_pos + 1) % buf->capacity;
@@ -89,6 +94,12 @@ vr_result_t vr_conn_ring_buf_grow(vr_connection_ring_buf_t *buf)
         return VR_ERROR;
     if (buf->capacity == 0)
         return vr_conn_ring_buf_init(buf);
+    if (buf->pinned)
+    {
+        //growing frees the old storage, which an outstanding view still points into
+        vr_log(VR_LOG_ERROR, "grow refused: read bytes are pinned by an outstanding packet view");
+        return VR_ERROR;
+    }
     if (buf->capacity >= VR_CONNECTION_BUFFER_MAX_SIZE)
     {
         errno = ENOMEM;
@@ -136,10 +147,10 @@ uint32_t vr_conn_ring_buf_contiguous_read(vr_connection_ring_buf_t *buf, uint8_t
     return buf->capacity - buf->read_pos;
 }
 
-vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t count)
+/* Advance read_pos past `count` bytes. Caller has validated count <= buf->count
+ * and that the bytes are not pinned. */
+static void ring_advance_read(vr_connection_ring_buf_t *buf, uint32_t count)
 {
-    if (buf == NULL || count > buf->count)
-        return VR_ERROR;
     buf->read_pos = (buf->read_pos + count) % buf->capacity;
     buf->count -= count;
     if (buf->count == 0)
@@ -149,6 +160,48 @@ vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t cou
     }
     if (buf->state == VR_CONN_RING_BUF_FULL)
         buf->state = VR_CONN_RING_BUF_ACTIVE;
+}
+
+vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t count)
+{
+    if (buf == NULL || count > buf->count)
+        return VR_ERROR;
+    if (buf->pinned)
+    {
+        vr_log(VR_LOG_ERROR, "consume refused: read bytes are pinned by an outstanding packet view");
+        return VR_ERROR;
+    }
+    ring_advance_read(buf, count);
+    return VR_SUCCESS;
+}
+
+/* Pin the next `len` readable bytes on behalf of one outstanding packet view.
+ * Only one pin may exist at a time. */
+vr_result_t vr_conn_ring_buf_pin(vr_connection_ring_buf_t *buf, uint32_t len)
+{
+    if (buf == NULL || buf->pinned || len > buf->count)
+        return VR_ERROR;
+    buf->pinned = true;
+    buf->pinned_len = len;
+    return VR_SUCCESS;
+}
+
+bool vr_conn_ring_buf_is_pinned(const vr_connection_ring_buf_t *buf)
+{
+    return buf != NULL && buf->pinned;
+}
+
+/* Reclaim the pinned bytes: unpin and consume them in one step. Fails without
+ * side effects if nothing is pinned, so a double release cannot consume twice. */
+vr_result_t vr_conn_ring_buf_release_pinned(vr_connection_ring_buf_t *buf)
+{
+    if (buf == NULL || !buf->pinned || buf->pinned_len > buf->count)
+        return VR_ERROR;
+    uint32_t len = buf->pinned_len;
+    buf->pinned = false;
+    buf->pinned_len = 0;
+    if (len > 0)
+        ring_advance_read(buf, len);
     return VR_SUCCESS;
 }
 

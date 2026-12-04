@@ -12,7 +12,7 @@ The repository currently contains a **working single-threaded protocol/runtime e
 | Event model | Single-threaded Linux `epoll` + `EPOLLET` |
 | Connection state | Per-connection object + pointer-based connection manager |
 | Receive buffering | Dynamic ring buffer; `recvmsg()` can fill two physical regions directly |
-| Parser | Incremental header/payload FSM with bulk contiguous fast paths |
+| Parser | Incremental header/payload FSM; zero-copy packet views over the receive ring |
 | Write buffering | Ring buffer with `reserve`/`commit` + contiguous serialization |
 | Protocol | 8-byte binary header, 9 packet types, flags, per-connection stream bookkeeping |
 | Streams | 256-bit bitmap (`uint64_t streams_bitmap[4]`) |
@@ -163,13 +163,13 @@ stateDiagram-v2
     VALIDATE --> PAYLOAD_WAIT: valid + payload_len > 0
 
     PAYLOAD_WAIT --> PAYLOAD_WAIT: incomplete payload
-    PAYLOAD_WAIT --> EMIT_PACKET: payload available
+    PAYLOAD_WAIT --> VIEW_OUTSTANDING: payload available (view handed out)
 
-    EMIT_PACKET --> HEADER_WAIT
+    VIEW_OUTSTANDING --> HEADER_WAIT: vr_parser_release_view()
     ERROR --> [*]
 ```
 
-### Current parser path
+### Current parser path (zero-copy packet views)
 
 ```text
 HEADER_WAIT
@@ -178,27 +178,48 @@ HEADER_WAIT
     |
     +-- wrapped header ----> peek_n() + small stack buffer
     |
-    +-- consume header once
+    +-- consume header once (it lives on, by value, in the view)
     v
 VALIDATE
     |
     +-- invalid --> VR_ERROR -> reactor closes connection
     |
-    +-- no payload --> emit packet
-    |
     v
-PAYLOAD_WAIT
+PAYLOAD_WAIT   (also taken directly when payload_len == 0)
     |
-    +-- contiguous payload --> one memcpy()
+    +-- not enough bytes yet ----> VR_EMPTY
     |
-    +-- wrapped payload ----> peek_n() / at most two copies
+    +-- contiguous payload ------> view points INTO the ring (no malloc, no memcpy)
     |
-    +-- consume payload once
+    +-- wrapped payload ---------> bounded fallback: flatten into the parser's reusable scratch
+    |
+    +-- pin payload bytes in the ring
+    v
+VIEW_OUTSTANDING --> protocol handler reads the view --> vr_parser_release_view()
+    |                                                      (unpin + consume, exactly once)
     v
 HEADER_WAIT
 ```
 
-The current Stage 1 optimization removes byte-by-byte header/payload extraction from the parser while preserving the existing FSM and packet ownership model.
+### Packet storage contract
+
+`vr_packet_view_t` is a **non-owning, read-only** description of one complete received packet
+(`header` by value, `payload` pointer, `payload_len`). `vr_packet_t` remains the owning type used to
+build and serialize responses.
+
+- A view is valid from `vr_parser_poll_view() == VR_SUCCESS` until `vr_parser_release_view()`.
+- While a view is outstanding the receive ring refuses `consume`, `pop` and `grow`, and a second
+  `vr_parser_poll_view()` on that parser fails. Incoming bytes are only ever written into free space,
+  so the pinned payload cannot be overwritten.
+- Release happens exactly once; a double release or a release of the wrong view is rejected without
+  side effects, and the released view is zeroed so a stale pointer cannot silently be reused.
+- The protocol handler must not free, modify, or retain `payload`.
+- The header is consumed at validation time (not with the payload) because a maximum frame is
+  8 + 65535 bytes, larger than the 65536-byte ring cap; waiting for the whole frame could stall forever.
+- A payload that straddles the physical end of the ring is copied once into a bounded, lazily
+  allocated, reused per-connection scratch buffer. A future two-span view could remove that copy.
+- The contract assumes the current single-threaded synchronous reactor. Asynchronous or multithreaded
+  processing would need independently retained storage.
 
 ---
 

@@ -50,20 +50,13 @@ uint16_t vr_decode_u16(uint8_t *buf);
 void vr_packet_serialize(vr_packet_t *packet, uint8_t *buff);
 void vr_packet_header_deserialize(vr_packet_header_t *header, uint8_t *data);
 
-//view exists to separate the transport semantics from the parsing semantics
-//this is all the info the packet parser must ever need... we dont care abt how
-//this got here... we can replace underlying mechanism independently...
+//this view owns the ring buffer's memory reference and uses it to parse the packet
+//it doesn't copy the payload and is valid until parser releases it.
 typedef struct
 {
-	const uint8_t *payload; //pointer to payload on the ring
-	uint16_t payload_len; //size of payload
-	vr_packet_type_t type; //same as vr_packet
-	uint8_t stream_id; //multiplexing the connection
-	uint8_t flags;
-	uint64_t conn_id; //identifier for each conn... max 2^64.. enough conns
-	uint32_t seq; //sequence number of current chunk
-	uint32_t ack; //sequence number of current ack
-	uint16_t recv_window; //parser got room for this much more data
+    vr_packet_header_t header;  /* deserialized and validated header */
+    const uint8_t *payload;     /* read-only; NULL when payload_len == 0 */
+    size_t payload_len;
 } vr_packet_view_t;
 
 #endif

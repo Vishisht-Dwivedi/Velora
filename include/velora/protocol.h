@@ -12,7 +12,9 @@ typedef enum
 } vr_protocol_state_t;
 
 #include "velora/conn.h"
-vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt);
+//pkt is a borrowed, read-only view
+//The returned response is owned by the caller.
+vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, const vr_packet_view_t *pkt);
 
 //FSM dictates state mapping... action tracks what should the parser do...
 typedef struct

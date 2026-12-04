@@ -3,7 +3,7 @@
 #include <limits.h>
 //server side
 //handle close in main loop since manager exists there
-vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, vr_packet_t *pkt)
+vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, const vr_packet_view_t *pkt)
 {
     if (pkt == NULL || conn == NULL)
     {

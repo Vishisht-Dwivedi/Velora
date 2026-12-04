@@ -26,6 +26,11 @@ typedef struct
     uint32_t count;
     uint16_t read_pos;
     uint16_t write_pos;
+    //zero-copy packet views: while pinned, the first pinned_len readable bytes are
+    //referenced by an outstanding vr_packet_view_t. consume/pop/grow are refused
+    //until vr_conn_ring_buf_release_pinned() reclaims them (exactly once).
+    bool pinned;
+    uint32_t pinned_len;
 } vr_connection_ring_buf_t;
 
 typedef enum
@@ -94,6 +99,12 @@ vr_result_t vr_conn_ring_buf_grow(vr_connection_ring_buf_t *buf);
 uint32_t vr_conn_ring_buf_contiguous_read(vr_connection_ring_buf_t *buf, uint8_t **data);
 vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t count);
 vr_result_t vr_conn_ring_buf_peek_n(vr_connection_ring_buf_t *buf, uint8_t *out, uint32_t len);
+
+//pin the next `len` readable bytes for an outstanding view; fails if already pinned or len > count
+vr_result_t vr_conn_ring_buf_pin(vr_connection_ring_buf_t *buf, uint32_t len);
+bool vr_conn_ring_buf_is_pinned(const vr_connection_ring_buf_t *buf);
+//unpin and consume the pinned bytes; fails (and changes nothing) if nothing is pinned
+vr_result_t vr_conn_ring_buf_release_pinned(vr_connection_ring_buf_t *buf);
 
 uint32_t vr_conn_ring_buf_contiguous_write(vr_connection_ring_buf_t *buf, uint8_t **data);
 vr_result_t vr_conn_ring_buf_commit(vr_connection_ring_buf_t *buf, uint32_t count);

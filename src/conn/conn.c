@@ -18,6 +18,7 @@ vr_result_t vr_connection_manager_destroy(vr_connection_manager_t *manager)
 {
     for (size_t i = 0; i < manager->count; i++)
     {
+        vr_parser_destroy(&manager->slots[i]->parser);
         free(manager->slots[i]->read_buf.data);
         free(manager->slots[i]->write_buf.data);
         if (manager->slots[i]->pending_response != NULL)
@@ -78,6 +79,7 @@ vr_result_t vr_connection_destroy(vr_connection_manager_t *manager, vr_connectio
         manager->slots[slot] = manager->slots[last];
         manager->slots[slot]->slot = slot;
     }
+    vr_parser_destroy(&conn->parser);
     free(conn->read_buf.data);
     free(conn->write_buf.data);
     if (conn->pending_response != NULL)

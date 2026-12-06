@@ -10,6 +10,7 @@
 #      initial capacity, followed by a packet that must still parse
 #      correctly (proves the ring buffer didn't corrupt alignment)
 #   4. The full CONNECT -> PING -> STREAM_OPEN -> PUBLISH -> STREAM_CLOSE walk
+#      (successful STREAM_CLOSE is silent; closing stream 0 / a closed stream -> ERROR)
 #   5. Malformed headers (bad magic / version / type / flags) getting
 #      rejected and the connection closed, instead of silently
 #      desyncing the stream
@@ -195,15 +196,20 @@ def test_full_fsm_walk():
             pkt = recv_packet(sock)
             assert pkt["type"] == PONG, f"expected PONG after PUBLISH, got {pkt['type']}"
 
-            # Closing a non-last stream still returns *a* packet with the
-            # right envelope (magic/version/stream_id); protocol.c does not
-            # yet assign STREAM_CLOSE a real ack type, so we don't assert
-            # on `type` here -- that's a protocol-layer gap, not a parser
-            # or reactor issue.
-            sock.sendall(packet(STREAM_CLOSE, stream_id=stream_a))
+            # A successful STREAM_CLOSE is silent by design (no ack type is
+            # defined yet): prove it by following it with a PING and getting
+            # the PONG as the very next packet.
+            sock.sendall(packet(STREAM_CLOSE, stream_id=stream_a) + packet(PING))
             pkt = recv_packet(sock)
-            assert pkt["magic"] == MAGIC and pkt["version"] == VERSION
-            assert pkt["stream_id"] == stream_a
+            assert pkt["type"] == PONG, \
+                f"STREAM_CLOSE should be silent, next packet was type {pkt['type']}"
+
+            # Error cases do reply: the default stream is permanent, and a
+            # stream that is not open cannot be closed.
+            sock.sendall(packet(STREAM_CLOSE, stream_id=0))
+            assert recv_packet(sock)["type"] == ERROR, "closing stream 0 must be ERROR"
+            sock.sendall(packet(STREAM_CLOSE, stream_id=stream_a))
+            assert recv_packet(sock)["type"] == ERROR, "double close must be ERROR"
 
             report(name, True, f"streams opened={stream_a},{stream_b}")
     except Exception as e:

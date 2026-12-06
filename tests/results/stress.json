@@ -1,0 +1,127 @@
+{
+ "suite": "stress",
+ "results": [
+  {
+   "group": "scale",
+   "name": "10,000 concurrent connections: all handshake, all answer PING",
+   "ok": true,
+   "status": "PASS",
+   "detail": "0.26 s to open+handshake 10,000, server holds 10005 fds",
+   "secs": 0.492
+  },
+  {
+   "group": "scale",
+   "name": "after closing 10,000 connections the server's fd count returns to baseline",
+   "ok": true,
+   "status": "PASS",
+   "detail": "5 fds",
+   "secs": 1.004
+  },
+  {
+   "group": "memory",
+   "name": "per-connection footprint on a fresh server, idle vs active (10,000 each)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "idle ~231 B, active ~8456 B per connection (4 KiB read ring + 4 KiB write ring + state)",
+   "secs": 2.856
+  },
+  {
+   "group": "leaks",
+   "name": "5 waves of 3,000 connections: RSS plateaus, fds return to baseline",
+   "ok": true,
+   "status": "PASS",
+   "detail": "RSS per wave (MiB): [2.5, 2.6, 2.6, 2.6, 2.6]",
+   "secs": 4.681
+  },
+  {
+   "group": "churn",
+   "name": "20,000 sequential connect -> handshake -> PING -> close cycles",
+   "ok": true,
+   "status": "PASS",
+   "detail": "17720 full sessions/s (client-bound, python)",
+   "secs": 1.131
+  },
+  {
+   "group": "abuse",
+   "name": "RST storm: 5,000 connections reset mid-stream with data in flight",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 1.23
+  },
+  {
+   "group": "abuse",
+   "name": "2,000 slow-drip clients do not hurt a fast client (p99 RTT)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "fast-client RTT p50 0.007 ms, p99 0.033 ms with 2,000 drippers",
+   "secs": 0.139
+  },
+  {
+   "group": "overload",
+   "name": "non-reading client: memory bounded; once it reads, every PONG arrives intact",
+   "ok": true,
+   "status": "PASS",
+   "detail": "RSS +684 KiB while stalled; drained 280000 valid PONGs afterwards",
+   "secs": 6.249
+  },
+  {
+   "group": "overload",
+   "name": "KNOWN ISSUE: a stalled, still-sending client must not make the server spin (CPU idle)",
+   "ok": true,
+   "status": "XFAIL",
+   "detail": "assertion: server burned 2.00 CPU-s in 2 s serving ONE stalled client",
+   "secs": 3.873
+  },
+  {
+   "group": "overload",
+   "name": "500 non-reading clients: memory bounded by ring caps, server stays responsive",
+   "ok": true,
+   "status": "PASS",
+   "detail": "+37.7 MiB for 500 stalled conns (77 KiB each), probe RTT 0.01 ms",
+   "secs": 3.082
+  },
+  {
+   "group": "overload",
+   "name": "client flooding at line speed cannot starve 100 quiet clients (p99)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "quiet-client RTT p50 0.127 ms p99 0.180 ms",
+   "secs": 0.088
+  },
+  {
+   "group": "shutdown",
+   "name": "SIGTERM with 3,000 live connections: prompt clean exit (code 0)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "exited with code 0 in 0.03 s",
+   "secs": 0.388
+  },
+  {
+   "group": "shutdown",
+   "name": "SIGINT behaves the same way",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.071
+  },
+  {
+   "group": "limits",
+   "name": "KNOWN ISSUE: fd exhaustion -> queued connections are served once fds free up (edge-triggered accept)",
+   "ok": true,
+   "status": "XFAIL",
+   "detail": "assertion: queued connection never served after fds were freed",
+   "secs": 5.058
+  },
+  {
+   "group": "limits",
+   "name": "fd exhaustion: no crash, existing clients unaffected, server eventually accepts again",
+   "ok": true,
+   "status": "PASS",
+   "detail": "accepting again after 3 fresh-connection nudges",
+   "secs": 6.636
+  }
+ ],
+ "passed": 15,
+ "total": 15
+}

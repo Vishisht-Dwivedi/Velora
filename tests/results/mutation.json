@@ -1,0 +1,90 @@
+[
+ [
+  "parser: magic check removed",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "parser: type upper bound off by one",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "parser: flag bit 7 not checked",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "protocol: stream limit 255 -> 256",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "protocol: close forgets active_streams--",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "protocol: stream 0 closable",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "protocol: open ack id off by one",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "protocol: PONG loses stream id",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "ring: grow drops last wrapped byte",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "ring: consume forgets wrap modulo",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ],
+ [
+  "ring: commit overflow check removed",
+  [
+   "unit",
+   "functional",
+   "fuzz"
+  ]
+ ]
+]

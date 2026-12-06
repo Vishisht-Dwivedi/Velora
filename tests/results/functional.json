@@ -1,0 +1,407 @@
+{
+ "suite": "functional",
+ "results": [
+  {
+   "group": "handshake",
+   "name": "CONNECT -> CONNECT_ACK, byte-exact",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "handshake",
+   "name": "packets before CONNECT are ignored (no reply, no close)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 1.054
+  },
+  {
+   "group": "handshake",
+   "name": "CONNECT carrying a payload is accepted",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "handshake",
+   "name": "CONNECT with non-zero stream id still ACKs on stream 0",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "handshake",
+   "name": "duplicate CONNECT when established -> ERROR, connection survives",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "handshake",
+   "name": "client-originated reply types (CONNECT_ACK/PONG/OPEN_ACK) -> ERROR",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "ping",
+   "name": "PONG fields: magic, version, flags=0, payload_len=0",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "ping",
+   "name": "stream id is echoed (0,1,2,77,128,254,255)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "ping",
+   "name": "valid flag combinations accepted; PONG carries flags=0",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "ping",
+   "name": "PING carrying a payload is consumed; PONG has none",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "ping",
+   "name": "20,000 strictly sequential PING/PONG round trips",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.122
+  },
+  {
+   "group": "streams",
+   "name": "STREAM_OPEN allocates 1,2,3,4 in order",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "allocation crosses 64-bit bitmap words exactly (ids 1..200)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "closed stream ids are reused, lowest first",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "successful STREAM_CLOSE produces no reply (silent by design)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "closing the default stream 0 -> ERROR, stream stays open",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "closing a never-opened / already-closed stream -> ERROR",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "stream table exhaustion: 254 opens succeed, the 255th -> ERROR",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "stream state is per-connection (no leakage between connections)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "streams",
+   "name": "PUBLISH to an unopened stream is accepted silently (no stream validation)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "documents current behavior",
+   "secs": 0.0
+  },
+  {
+   "group": "publish",
+   "name": "payload sizes 0..65535 (34 boundary values) + PING marker",
+   "ok": true,
+   "status": "PASS",
+   "detail": "34 sizes",
+   "secs": 0.029
+  },
+  {
+   "group": "publish",
+   "name": "each payload size on a fresh connection (fresh ring alignment)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "publish",
+   "name": "all valid flag combinations on PUBLISH",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "publish",
+   "name": "20 back-to-back maximum-size (65535 B) PUBLISH frames + PING",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.001
+  },
+  {
+   "group": "publish",
+   "name": "random sizes 0..3000, 4000 frames: ring positions drift through every alignment",
+   "ok": true,
+   "status": "PASS",
+   "detail": "4000 frames",
+   "secs": 0.009
+  },
+  {
+   "group": "framing",
+   "name": "single packet split at EVERY byte offset (PING+PUBLISH+PING)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "43 split points",
+   "secs": 0.094
+  },
+  {
+   "group": "framing",
+   "name": "three packets delivered one byte at a time",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.042
+  },
+  {
+   "group": "framing",
+   "name": "random chunking (1..37 B) of 1,500 model-checked packets",
+   "ok": true,
+   "status": "PASS",
+   "detail": "747 replies",
+   "secs": 0.004
+  },
+  {
+   "group": "framing",
+   "name": "20,000 pipelined PINGs in one write -> 20,000 PONGs",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.003
+  },
+  {
+   "group": "framing",
+   "name": "mixed pipeline keeps request order (PING,OPEN,PING,OPEN,CLOSE,PING)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "bad magic is rejected (0x0000, 0xFFFF, 0x8957, 0x5788, 0x578A)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "bad version is rejected (0, 2, 255)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "bad type is rejected (0, 10, 11, 127, 255)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "each reserved flag bit is rejected (bits 2..7, and 0xFF)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "violations are rejected in INIT state too (no CONNECT yet)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "violation after many valid packets still closes",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "invalid header split across two segments is still caught",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.05
+  },
+  {
+   "group": "invalid",
+   "name": "random garbage / plain-text protocols are rejected",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "partial header then disconnect leaves the server healthy",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.0
+  },
+  {
+   "group": "invalid",
+   "name": "garbage on one connection does not disturb a neighbour",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.001
+  },
+  {
+   "group": "invalid",
+   "name": "[observe] PONG queued in the same write as a violation",
+   "ok": true,
+   "status": "PASS",
+   "detail": "PONG before violation dropped (0 bytes)",
+   "secs": 0.0
+  },
+  {
+   "group": "lifecycle",
+   "name": "KNOWN ISSUE: requests sent just before a half-close (SHUT_WR) are still answered",
+   "ok": true,
+   "status": "XFAIL",
+   "detail": "assertion: PONGs lost after half-close in 6/8 trials (0/5000, 0/5000, 0/5000, 0/5000)",
+   "secs": 0.001
+  },
+  {
+   "group": "lifecycle",
+   "name": "idle connection (no idle timeout) still works after 3 s",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 3.0
+  },
+  {
+   "group": "lifecycle",
+   "name": "abrupt RST close mid-packet and with responses pending",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.002
+  },
+  {
+   "group": "lifecycle",
+   "name": "1,000 connect/disconnect cycles without ever speaking",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.02
+  },
+  {
+   "group": "lifecycle",
+   "name": "100 handshaken connections opened then dropped together",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.004
+  },
+  {
+   "group": "concurrency",
+   "name": "300 interleaved connections each get isolated stream tables",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.012
+  },
+  {
+   "group": "concurrency",
+   "name": "32 threads x 500 ping/pong on separate connections",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.102
+  },
+  {
+   "group": "concurrency",
+   "name": "slow-drip client does not delay a fast client",
+   "ok": true,
+   "status": "PASS",
+   "detail": "worst fast-client RTT 0.04 ms",
+   "secs": 0.002
+  },
+  {
+   "group": "signals",
+   "name": "KNOWN ISSUE: server survives SIGSTOP/SIGCONT (EINTR from epoll_wait is retried)",
+   "ok": true,
+   "status": "XFAIL",
+   "detail": "assertion: server process exited after SIGSTOP/SIGCONT",
+   "secs": 1.004
+  }
+ ],
+ "passed": 50,
+ "total": 50
+}

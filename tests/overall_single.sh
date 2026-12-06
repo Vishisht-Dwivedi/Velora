@@ -83,7 +83,11 @@ def send_and_log(sock, pkt_type, stream_id=0):
 
 print("Connecting to Velora...")
 
-with socket.create_connection((HOST, PORT), timeout=5) as sock:
+try:
+  sock = socket.create_connection((HOST, PORT), timeout=5)
+except OSError as e:
+  print("FAIL: cannot connect:", e); sys.exit(1)
+with sock:
 
     # ------------------------------------------------------------
     # 1. INIT -> CONNECT -> ESTABLISHED
@@ -130,26 +134,17 @@ with socket.create_connection((HOST, PORT), timeout=5) as sock:
     # 4. ESTABLISHED -> STREAM_CLOSE
     # ------------------------------------------------------------
     send_and_log(sock, STREAM_CLOSE, stream_id)
-
-    try:
-        pkt = recv_packet(sock)
-        print("←", pkt)
-
-        print(
-            f"STREAM_CLOSE produced response type={pkt['type']}, "
-            f"stream={pkt['stream_id']}"
-        )
-
-        if pkt["type"] == ERROR:
-            print("STREAM_CLOSE -> ERROR")
-        else:
-            print("STREAM_CLOSE produced a non-error response")
-
-    except Exception as e:
-        print("STREAM_CLOSE produced no response:", e)
+    # Successful STREAM_CLOSE is silent by design; prove it with a PING:
+    # the next packet must be the PONG, not a close acknowledgement.
+    send_and_log(sock, PING, 0)
+    pkt = recv_packet(sock)
+    print("←", pkt)
+    check_packet(pkt, PONG, 0)
+    print("PASS: STREAM_CLOSE (silent) followed by PING -> PONG")
 
     # ------------------------------------------------------------
     # Final
     # ------------------------------------------------------------
     print("\nFSM WALK COMPLETE")
+    sys.exit(0)
 PY

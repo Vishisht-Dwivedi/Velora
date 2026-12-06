@@ -1,0 +1,103 @@
+{
+ "suite": "fuzz",
+ "results": [
+  {
+   "group": "sweep",
+   "name": "all 256 type bytes (accepted iff 1..9)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "256 combinations",
+   "secs": 0.508
+  },
+  {
+   "group": "sweep",
+   "name": "all 256 flag bytes (accepted iff no bit above 0x03)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "256 combinations",
+   "secs": 0.006
+  },
+  {
+   "group": "sweep",
+   "name": "all 256 version bytes (accepted iff 1)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "256 combinations",
+   "secs": 0.006
+  },
+  {
+   "group": "sweep",
+   "name": "every magic high byte and every low byte (accepted iff exact 0x5789)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "512 combinations",
+   "secs": 0.013
+  },
+  {
+   "group": "sweep",
+   "name": "2,000 random 4-field header combinations",
+   "ok": true,
+   "status": "PASS",
+   "detail": "2000 combinations",
+   "secs": 22.372
+  },
+  {
+   "group": "model",
+   "name": "random valid sessions == reference model (replies, order, stream ids)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "150 sessions, 31579 replies verified, 23.5 MB sent",
+   "secs": 5.493
+  },
+  {
+   "group": "mutate",
+   "name": "bit-flipped valid streams: server stays alive and responsive",
+   "ok": true,
+   "status": "PASS",
+   "detail": "300 mutants, 56 closed by server",
+   "secs": 36.77
+  },
+  {
+   "group": "mutate",
+   "name": "pure random bytes (1..4000 B) on fresh connections",
+   "ok": true,
+   "status": "PASS",
+   "detail": "400 connections",
+   "secs": 0.051
+  },
+  {
+   "group": "mutate",
+   "name": "length field lies: claims N bytes, delivers fewer, then closes",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.009
+  },
+  {
+   "group": "mutate",
+   "name": "length field of 0 followed by payload bytes (desync) -> closed or consistent",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.001
+  },
+  {
+   "group": "mutate",
+   "name": "interleaved garbage storm across 200 connections at once",
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.214
+  },
+  {
+   "group": "memory",
+   "name": "RSS after fuzzing stays small (no per-connection leak)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "RSS 1.8 MiB, 5 fds open",
+   "secs": 0.3
+  }
+ ],
+ "passed": 12,
+ "total": 12
+}

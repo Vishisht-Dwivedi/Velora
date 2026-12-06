@@ -1,0 +1,229 @@
+{
+ "suite": "latency",
+ "server": "ref",
+ "secs": 3,
+ "idle": [
+  {
+   "conns": 1,
+   "runs": [
+    {
+     "conns": 1,
+     "secs": 3.0,
+     "samples": 389469,
+     "rate": 129823,
+     "mean_us": 7.65,
+     "p50_us": 6.5,
+     "p90_us": 9.5,
+     "p99_us": 23.5,
+     "p999_us": 168.5,
+     "p9999_us": 572.5,
+     "max_us": 2498.3,
+     "over_2s": 0,
+     "errors": 0
+    },
+    {
+     "conns": 1,
+     "secs": 3.0,
+     "samples": 401804,
+     "rate": 133935,
+     "mean_us": 7.42,
+     "p50_us": 6.5,
+     "p90_us": 9.5,
+     "p99_us": 19.5,
+     "p999_us": 59.5,
+     "p9999_us": 237.5,
+     "max_us": 1104.4,
+     "over_2s": 0,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "conns": 10,
+   "runs": [
+    {
+     "conns": 10,
+     "secs": 3.0,
+     "samples": 540334,
+     "rate": 180109,
+     "mean_us": 55.48,
+     "p50_us": 49.5,
+     "p90_us": 74.5,
+     "p99_us": 190.5,
+     "p999_us": 590.5,
+     "p9999_us": 2103.5,
+     "max_us": 18724.0,
+     "over_2s": 0,
+     "errors": 0
+    },
+    {
+     "conns": 10,
+     "secs": 3.0,
+     "samples": 497574,
+     "rate": 165855,
+     "mean_us": 60.25,
+     "p50_us": 50.5,
+     "p90_us": 82.5,
+     "p99_us": 238.5,
+     "p999_us": 767.5,
+     "p9999_us": 1842.5,
+     "max_us": 6703.6,
+     "over_2s": 0,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "conns": 100,
+   "runs": [
+    {
+     "conns": 100,
+     "secs": 3.001,
+     "samples": 575100,
+     "rate": 191635,
+     "mean_us": 521.65,
+     "p50_us": 482.5,
+     "p90_us": 684.5,
+     "p99_us": 1260.5,
+     "p999_us": 3241.5,
+     "p9999_us": 9699.5,
+     "max_us": 9719.6,
+     "over_2s": 0,
+     "errors": 0
+    },
+    {
+     "conns": 100,
+     "secs": 3.0,
+     "samples": 529756,
+     "rate": 176567,
+     "mean_us": 566.25,
+     "p50_us": 491.5,
+     "p90_us": 824.5,
+     "p99_us": 1341.5,
+     "p999_us": 2936.5,
+     "p9999_us": 11339.5,
+     "max_us": 11861.7,
+     "over_2s": 0,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "conns": 1000,
+   "runs": [
+    {
+     "conns": 1000,
+     "secs": 3.003,
+     "samples": 467033,
+     "rate": 155525,
+     "mean_us": 6418.72,
+     "p50_us": 6747.5,
+     "p90_us": 8552.5,
+     "p99_us": 13862.5,
+     "p999_us": 16232.5,
+     "p9999_us": 17642.5,
+     "max_us": 20445.2,
+     "over_2s": 0,
+     "errors": 0
+    },
+    {
+     "conns": 1000,
+     "secs": 3.002,
+     "samples": 505798,
+     "rate": 168484,
+     "mean_us": 5929.56,
+     "p50_us": 6587.5,
+     "p90_us": 7595.5,
+     "p99_us": 10107.5,
+     "p999_us": 12067.5,
+     "p9999_us": 13633.5,
+     "max_us": 13645.8,
+     "over_2s": 0,
+     "errors": 0
+    }
+   ]
+  },
+  {
+   "conns": 10000,
+   "runs": [
+    {
+     "conns": 10000,
+     "secs": 3.006,
+     "samples": 223232,
+     "rate": 74261,
+     "mean_us": 129704.78,
+     "p50_us": 124180.5,
+     "p90_us": 156692.5,
+     "p99_us": 168944.5,
+     "p999_us": 173212.5,
+     "p9999_us": 173493.5,
+     "max_us": 173499.7,
+     "over_2s": 0,
+     "errors": 0
+    },
+    {
+     "conns": 10000,
+     "secs": 3.01,
+     "samples": 222208,
+     "rate": 73835,
+     "mean_us": 130390.88,
+     "p50_us": 131701.5,
+     "p90_us": 149769.5,
+     "p99_us": 159046.5,
+     "p999_us": 163130.5,
+     "p9999_us": 163537.5,
+     "max_us": 164179.7,
+     "over_2s": 0,
+     "errors": 0
+    }
+   ]
+  }
+ ],
+ "loaded": [
+  {
+   "load_conns": 1000,
+   "probe_conns": 1,
+   "runs": [
+    {
+     "conns": 1,
+     "secs": 3.006,
+     "samples": 61905,
+     "rate": 20596,
+     "mean_us": 48.3,
+     "p50_us": 6.5,
+     "p90_us": 9.5,
+     "p99_us": 39.5,
+     "p999_us": 11625.5,
+     "p9999_us": 16535.5,
+     "max_us": 18600.7,
+     "over_2s": 0,
+     "errors": 0
+    },
+    {
+     "conns": 1,
+     "secs": 3.002,
+     "samples": 54529,
+     "rate": 18162,
+     "mean_us": 55.0,
+     "p50_us": 6.5,
+     "p90_us": 9.5,
+     "p99_us": 44.5,
+     "p999_us": 11470.5,
+     "p9999_us": 17150.5,
+     "max_us": 20696.7,
+     "over_2s": 0,
+     "errors": 0
+    }
+   ]
+  }
+ ],
+ "env": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 1,
+  "kernel": "6.18.44-fc-v1252",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "python": "3.12.3",
+  "mem_mib": 3992,
+  "note": "server and load generator share all CPUs on one machine; loopback TCP only"
+ }
+}

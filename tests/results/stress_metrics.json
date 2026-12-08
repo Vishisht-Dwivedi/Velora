@@ -1,1 +1,23 @@
-{}
+{
+ "conns_10k_open_secs": 0.64,
+ "bytes_per_conn": {
+  "idle": 231,
+  "active": 8455
+ },
+ "leak_waves_rss_kib": [
+  2448,
+  2448,
+  2448,
+  2448,
+  2448
+ ],
+ "churn_conn_per_s": 9906,
+ "slow_drip_p50_p99_ms": [
+  0.055,
+  0.371
+ ],
+ "stall_rss_growth_kib": 188,
+ "stall_cpu_s_per_2s": 0.0,
+ "500_stalled_rss_kib": 38148,
+ "flood_quiet_p99_ms": 0.75
+}

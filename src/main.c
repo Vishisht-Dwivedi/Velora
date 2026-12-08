@@ -42,7 +42,7 @@ int main()
     }
     vr_result_t res = vr_reactor_loop(&reactor, &manager, 22409);
     if (res != VR_SUCCESS)
-        vr_log(VR_LOG_ERROR, "velora: failed to start or run on port %d (see log in debug builds)\n", 222409);
+        vr_log(VR_LOG_ERROR, "velora: failed to start or run on port %d (see log in debug builds)\n", 22409);
 
     //destroy connection manager and free all conns
     vr_connection_manager_destroy(&manager);

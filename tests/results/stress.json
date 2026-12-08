@@ -4,124 +4,132 @@
   {
    "group": "scale",
    "name": "10,000 concurrent connections: all handshake, all answer PING",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.003
+   "ok": true,
+   "status": "PASS",
+   "detail": "0.64 s to open+handshake 10,000, server holds 10006 fds",
+   "secs": 1.066
   },
   {
    "group": "scale",
    "name": "after closing 10,000 connections the server's fd count returns to baseline",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "6 fds",
+   "secs": 1.056
   },
   {
    "group": "memory",
    "name": "per-connection footprint on a fresh server, idle vs active (10,000 each)",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.001
+   "ok": true,
+   "status": "PASS",
+   "detail": "idle ~231 B, active ~8455 B per connection (4 KiB read ring + 4 KiB write ring + state)",
+   "secs": 3.465
   },
   {
    "group": "leaks",
    "name": "5 waves of 3,000 connections: RSS plateaus, fds return to baseline",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "RSS per wave (MiB): [2.4, 2.4, 2.4, 2.4, 2.4]",
+   "secs": 5.575
   },
   {
    "group": "churn",
    "name": "20,000 sequential connect -> handshake -> PING -> close cycles",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "9906 full sessions/s (client-bound, python)",
+   "secs": 2.079
   },
   {
    "group": "abuse",
    "name": "RST storm: 5,000 connections reset mid-stream with data in flight",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "",
+   "secs": 1.596
   },
   {
    "group": "abuse",
    "name": "2,000 slow-drip clients do not hurt a fast client (p99 RTT)",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "fast-client RTT p50 0.055 ms, p99 0.371 ms with 2,000 drippers",
+   "secs": 0.327
   },
   {
    "group": "overload",
    "name": "non-reading client: memory bounded; once it reads, every PONG arrives intact",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "RSS +188 KiB while stalled; drained 228000 valid PONGs afterwards",
+   "secs": 6.332
   },
   {
    "group": "overload",
-   "name": "KNOWN ISSUE: a stalled, still-sending client must not make the server spin (CPU idle)",
+   "name": "a stalled, still-sending client must not make the server spin (CPU idle)",
    "ok": true,
-   "status": "XFAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "status": "PASS",
+   "detail": "",
+   "secs": 4.038
   },
   {
    "group": "overload",
    "name": "500 non-reading clients: memory bounded by ring caps, server stays responsive",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "+37.3 MiB for 500 stalled conns (76 KiB each), probe RTT 0.41 ms",
+   "secs": 3.196
   },
   {
    "group": "overload",
    "name": "client flooding at line speed cannot starve 100 quiet clients (p99)",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "quiet-client RTT p50 0.334 ms p99 0.750 ms",
+   "secs": 0.42
+  },
+  {
+   "group": "startup",
+   "name": "a second instance on a busy port exits with a NON-ZERO status (Fix 5)",
+   "ok": true,
+   "status": "PASS",
+   "detail": "second instance exit status 1",
+   "secs": 0.058
   },
   {
    "group": "shutdown",
    "name": "SIGTERM with 3,000 live connections: prompt clean exit (code 0)",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "ok": true,
+   "status": "PASS",
+   "detail": "exited with code 0 in 0.06 s",
+   "secs": 0.579
   },
   {
    "group": "shutdown",
    "name": "SIGINT behaves the same way",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
-  },
-  {
-   "group": "limits",
-   "name": "KNOWN ISSUE: fd exhaustion -> queued connections are served once fds free up (edge-triggered accept)",
    "ok": true,
-   "status": "XFAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "status": "PASS",
+   "detail": "",
+   "secs": 0.134
   },
   {
    "group": "limits",
-   "name": "fd exhaustion: no crash, existing clients unaffected, server eventually accepts again",
-   "ok": false,
-   "status": "FAIL",
-   "detail": "RuntimeError: port 22409 already in use: refusing to start",
-   "secs": 0.0
+   "name": "fd exhaustion (Fix 4, shed policy): surplus connections are closed promptly, not stranded; new connections work at once afterwards",
+   "ok": true,
+   "status": "PASS",
+   "detail": "40 surplus connections shed, 0 hung; fresh connection served on the first try",
+   "secs": 1.582
+  },
+  {
+   "group": "limits",
+   "name": "fd exhaustion: no crash, existing clients unaffected, server keeps accepting",
+   "ok": true,
+   "status": "PASS",
+   "detail": "accepting again after 1 attempt(s)",
+   "secs": 0.303
   }
  ],
- "passed": 2,
- "total": 15
+ "passed": 16,
+ "total": 16
 }

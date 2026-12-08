@@ -7,7 +7,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "256 combinations",
-   "secs": 0.578
+   "secs": 0.544
   },
   {
    "group": "sweep",
@@ -15,7 +15,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "256 combinations",
-   "secs": 0.038
+   "secs": 0.035
   },
   {
    "group": "sweep",
@@ -23,7 +23,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "256 combinations",
-   "secs": 0.04
+   "secs": 0.038
   },
   {
    "group": "sweep",
@@ -31,7 +31,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "512 combinations",
-   "secs": 0.085
+   "secs": 0.073
   },
   {
    "group": "sweep",
@@ -39,7 +39,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "2000 combinations",
-   "secs": 23.493
+   "secs": 23.309
   },
   {
    "group": "model",
@@ -47,7 +47,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "150 sessions, 31579 replies verified, 23.5 MB sent",
-   "secs": 26.356
+   "secs": 22.925
   },
   {
    "group": "mutate",
@@ -55,7 +55,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "300 mutants, 56 closed by server",
-   "secs": 37.022
+   "secs": 37.064
   },
   {
    "group": "mutate",
@@ -63,7 +63,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "400 connections",
-   "secs": 0.21
+   "secs": 0.154
   },
   {
    "group": "mutate",
@@ -71,7 +71,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.036
+   "secs": 0.034
   },
   {
    "group": "mutate",
@@ -87,14 +87,14 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.252
+   "secs": 0.236
   },
   {
    "group": "memory",
    "name": "RSS after fuzzing stays small (no per-connection leak)",
    "ok": true,
    "status": "PASS",
-   "detail": "RSS 1.8 MiB, 6 fds open",
+   "detail": "RSS 1.7 MiB, 6 fds open",
    "secs": 0.301
   }
  ],

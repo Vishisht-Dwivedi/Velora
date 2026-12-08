@@ -140,7 +140,7 @@ ssize_t vr_socket_recv_ring_buf(int fd, vr_connection_ring_buf_t *buf, int flags
 ssize_t vr_socket_send(int fd, const void *buf, size_t len, int flags)
 {
     ssize_t sent = send(fd, buf, len, flags);
-    if (sent == -1)
+    if (sent == -1 && errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)
     {
         vr_perror("Socket data sending error");
     }

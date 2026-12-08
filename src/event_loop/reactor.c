@@ -1,6 +1,11 @@
 #include "velora/reactor.h"
 
 volatile sig_atomic_t running_status = RUNNING;
+
+static int g_reserve_fd = -1;              /* spare fd, used only by the shed policy */
+static bool g_accept_backlog_pending = false; /* accept loop stopped before EAGAIN */
+static bool g_fd_released = false;         /* a connection was closed during this loop pass */
+
 //initialise reactor object
 vr_result_t vr_reactor_create(vr_reactor_t *reactor)
 {
@@ -9,19 +14,14 @@ vr_result_t vr_reactor_create(vr_reactor_t *reactor)
         vr_log(VR_LOG_ERROR, "NULL reactor passed");
         return VR_ERROR;
     }
-    //create epoll fd
     int e_fd = epoll_create1(EPOLL_CLOEXEC);
     if (e_fd == -1)
     {
-        if (errno == EINTR)
-        {
-            vr_log(VR_LOG_INFO, "Shutdown called");
-            return VR_INTERRUPTED;
-        }
         vr_perror("Error while creating epoll file descriptor");
         return VR_ERROR;
     }
     reactor->epoll_fd = e_fd;
+    reactor->ready_events = 0;
     vr_log(VR_LOG_INFO, "epoll fd created: %d", e_fd);
     return VR_SUCCESS;
 }
@@ -45,9 +45,9 @@ vr_result_t vr_reactor_destroy(vr_reactor_t *reactor)
 //add event to reactor
 vr_result_t vr_reactor_add(vr_reactor_t *reactor, vr_connection_t *conn, u_int32_t events)
 {
-    if (reactor == NULL)
+    if (reactor == NULL || conn == NULL)
     {
-        vr_log(VR_LOG_ERROR, "NULL reactor passed");
+        vr_log(VR_LOG_ERROR, "NULL reactor or connection passed");
         return VR_ERROR;
     }
     struct epoll_event ev = {0};
@@ -59,6 +59,7 @@ vr_result_t vr_reactor_add(vr_reactor_t *reactor, vr_connection_t *conn, u_int32
         vr_perror("Error on adding fd to reactor events");
         return VR_ERROR;
     }
+    conn->armed_events = events;
     vr_log(VR_LOG_INFO, "Added element to reactor loop successfully");
     return VR_SUCCESS;
 }
@@ -70,15 +71,14 @@ vr_result_t vr_reactor_wait(vr_reactor_t *reactor, int timeout)
         vr_log(VR_LOG_ERROR, "NULL reactor passed");
         return VR_ERROR;
     }
+    reactor->ready_events = 0;
     int res = epoll_wait(reactor->epoll_fd, reactor->events, VR_REACTOR_MAX_EVENTS, timeout);
     if (res == -1)
     {
         if (errno == EINTR)
         {
-            vr_log(VR_LOG_INFO, "Closing epoll");
-            return VR_ERROR;
+            return VR_INTERRUPTED;
         }
-
         vr_perror("Error while waiting on epoll");
         return VR_ERROR;
     }
@@ -89,9 +89,9 @@ vr_result_t vr_reactor_wait(vr_reactor_t *reactor, int timeout)
 //remove from reactor
 vr_result_t vr_reactor_remove(vr_reactor_t *reactor, vr_connection_t *conn)
 {
-    if (reactor == NULL)
+    if (reactor == NULL || conn == NULL)
     {
-        vr_log(VR_LOG_ERROR, "NULL reactor passed");
+        vr_log(VR_LOG_ERROR, "NULL reactor or connection passed");
         return VR_ERROR;
     }
     int res = epoll_ctl(reactor->epoll_fd, EPOLL_CTL_DEL, conn->net_conn.fd, NULL);
@@ -104,11 +104,38 @@ vr_result_t vr_reactor_remove(vr_reactor_t *reactor, vr_connection_t *conn)
     return VR_SUCCESS;
 }
 
+vr_result_t vr_reactor_modify(vr_reactor_t *reactor, vr_connection_t *conn, uint32_t events)
+{
+    if (reactor == NULL || conn == NULL)
+        return VR_ERROR;
+
+    struct epoll_event ev = {0};
+    ev.events = events;
+    ev.data.ptr = conn;
+    if (epoll_ctl(reactor->epoll_fd, EPOLL_CTL_MOD, conn->net_conn.fd, &ev) == -1)
+    {
+        vr_perror("Error modifying reactor events");
+        return VR_ERROR;
+    }
+    conn->armed_events = events;
+    return VR_SUCCESS;
+}
+
+/* Re-register only when the mask changes. force=true re-arms an unchanged mask, which
+ * makes epoll re-evaluate readiness (used after the per-wakeup read budget runs out). */
+static void reactor_set_interest(vr_reactor_t *reactor, vr_connection_t *conn, uint32_t want, bool force)
+{
+    if (!force && conn->armed_events == want)
+        return;
+    vr_reactor_modify(reactor, conn, want);
+}
+
 static void reactor_close_connection(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, const char *reason)
 {
     int fd = conn->net_conn.fd;
     vr_reactor_remove(reactor, conn);
     close(fd);
+    g_fd_released = true;
     if (vr_connection_destroy(manager, conn) == VR_ERROR)
     {
         vr_log(VR_LOG_ERROR, "Failed to clean up connection state for fd=%d (%s)", fd, reason);
@@ -147,15 +174,11 @@ static vr_enqueue_status_t reactor_enqueue_response(vr_connection_t *conn, vr_pa
         free(response);
         return VR_ENQ_ERROR;
     }
-    /*
-     * Reserve the COMPLETE packet before touching the write ring.
-     */
+    //Reserve the COMPLETE packet before touching the write ring.
     if (vr_conn_ring_buf_reserve(&conn->write_buf, (uint32_t)packet_size) == VR_ERROR)
     {
         if (conn->write_buf.capacity >= VR_CONNECTION_BUFFER_MAX_SIZE)
         {
-            /* Backpressure, not failure: the peer is not draining its responses.
-             * The response is NOT freed; the caller keeps it and retries later. */
             return VR_ENQ_NOSPACE;
         }
         vr_log(VR_LOG_ERROR, "Failed to reserve write ring space for response (%zu bytes)", packet_size);
@@ -169,7 +192,6 @@ static vr_enqueue_status_t reactor_enqueue_response(vr_connection_t *conn, vr_pa
 
     if (region1 == NULL || region1_len == 0)
     {
-        //reserve() succeeded, so this should be impossible unless the ring-buffer invariants were violated.
         vr_log(VR_LOG_ERROR, "Write ring reserved successfully but no writable region exists");
         free(response->payload);
         free(response);
@@ -253,7 +275,16 @@ static vr_enqueue_status_t reactor_enqueue_response(vr_connection_t *conn, vr_pa
     return VR_ENQ_OK;
 }
 
-static bool reactor_drain_writes(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn)
+typedef enum
+{
+    VR_WR_EMPTY,   /* write ring fully flushed */
+    VR_WR_PENDING, /* send() hit EAGAIN; bytes remain in the write ring */
+    VR_WR_CLOSED   /* connection was closed (and freed) */
+} vr_write_status_t;
+
+/* Send from the write ring until it is empty or the socket would block.
+ * Does not touch the epoll registration; the caller decides the interest set. */
+static vr_write_status_t reactor_drain_writes(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn)
 {
     int fd = conn->net_conn.fd;
     while (!vr_conn_ring_buf_empty(&conn->write_buf))
@@ -263,30 +294,29 @@ static bool reactor_drain_writes(vr_reactor_t *reactor, vr_connection_manager_t 
         if (available == 0)
             break;
         ssize_t sent = vr_socket_send(fd, data, available, MSG_NOSIGNAL);
-
         if (sent > 0)
         {
             if (vr_conn_ring_buf_consume(&conn->write_buf, (uint32_t)sent) == VR_ERROR)
             {
                 vr_log(VR_LOG_ERROR, "Failed to consume sent bytes from write ring fd=%d", fd);
                 reactor_close_connection(reactor, manager, conn, "write ring corruption");
-                return true;
+                return VR_WR_CLOSED;
             }
             continue;
         }
+        if (sent == -1 && errno == EINTR)
+            continue;
         if (sent == -1 && (errno == EAGAIN || errno == EWOULDBLOCK))
-            break;
-
+        {
+            return VR_WR_PENDING;
+        }
         vr_log(VR_LOG_ERROR, "Socket write failed for fd=%d", fd);
         reactor_close_connection(reactor, manager, conn, "write error");
-        return true;
+        return VR_WR_CLOSED;
     }
-    if (vr_conn_ring_buf_empty(&conn->write_buf))
-    {
-        vr_reactor_modify(reactor, conn, EPOLLIN | EPOLLET);
-    }
-    return false;
+    return vr_conn_ring_buf_empty(&conn->write_buf) ? VR_WR_EMPTY : VR_WR_PENDING;
 }
+
 /* Max bytes read from one connection per wakeup, so a flooding client cannot
  * monopolise the loop. When hit, the fd is re-armed (see reactor_handle_client_event). */
 #ifndef VR_READ_BUDGET_BYTES
@@ -298,14 +328,16 @@ typedef enum
     VR_READ_DRAINED,   /* recv() returned EAGAIN: kernel buffer is empty */
     VR_READ_RING_FULL, /* ring is at max capacity and full: parse before reading more */
     VR_READ_BUDGET,    /* per-wakeup budget exhausted: kernel may still hold data */
+    VR_READ_EOF,       /* peer sent FIN: nothing more will arrive (Fix 2) */
     VR_READ_CLOSED     /* connection was closed (and freed) */
 } vr_read_status_t;
 
-/* Read from the socket into the ring until EAGAIN, ring-full or budget exhaustion.
- * Never leaves the loop with unread data unless it reports RING_FULL or BUDGET. */
+/* Read from the socket into the ring until EAGAIN, EOF, ring-full or budget exhaustion. */
 static vr_read_status_t reactor_read_some(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, size_t *budget)
 {
     int fd = conn->net_conn.fd;
+    if (conn->peer_eof)
+        return VR_READ_EOF;
     while (true)
     {
         if (*budget == 0)
@@ -313,15 +345,17 @@ static vr_read_status_t reactor_read_some(vr_reactor_t *reactor, vr_connection_m
         ssize_t len = vr_socket_recv_ring_buf(fd, &conn->read_buf, 0);
         if (len == 0)
         {
-            vr_log(VR_LOG_INFO, "Client disconnected fd=%d", fd);
-            reactor_close_connection(reactor, manager, conn, "client disconnected");
-            return VR_READ_CLOSED;
+            vr_log(VR_LOG_INFO, "Peer sent FIN fd=%d; finishing pending work before close", fd);
+            conn->peer_eof = true;
+            return VR_READ_EOF;
         }
         if (len > 0)
         {
             *budget = ((size_t)len >= *budget) ? 0 : *budget - (size_t)len;
             continue;
         }
+        if (errno == EINTR)
+            continue;
         if (errno == EAGAIN || errno == EWOULDBLOCK)
             return VR_READ_DRAINED;
         if (errno == ENOBUFS)
@@ -352,9 +386,6 @@ static vr_read_status_t reactor_read_some(vr_reactor_t *reactor, vr_connection_m
     }
 }
 
-/* Parse and handle every complete packet in the ring.
- * Returns true if it stopped early because the write ring is full; the
- * unsent response is parked in conn->pending_response and retried first. */
 static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, bool *closed)
 {
     int fd = conn->net_conn.fd;
@@ -384,8 +415,8 @@ static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager
             *closed = true;
             return false;
         }
-        //The view borrows the read ring. It is consumed synchronously here
-        //its released before anything else can touch the read ring. */
+        //The view borrows the read ring. It is consumed synchronously here and
+        //released before anything else can touch the read ring.
         vr_packet_t *response = vr_protocol_handle_packet(conn, &view);
         if (vr_parser_release_view(&conn->parser, conn, &view) == VR_ERROR)
         {
@@ -418,7 +449,7 @@ static bool reactor_process_packets(vr_reactor_t *reactor, vr_connection_manager
 }
 
 // Interleave read and parse until the kernel buffer is empty.
-//Sets *rearm when the budget was hit so the caller re-arms the fd. */
+// Sets *rearm when the budget was hit so the caller re-arms the fd.
 static void reactor_service_reads(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *conn, bool *closed, bool *rearm)
 {
     size_t budget = VR_READ_BUDGET_BYTES;
@@ -435,11 +466,25 @@ static void reactor_service_reads(vr_reactor_t *reactor, vr_connection_manager_t
             return;
         if (blocked)
         {
+            /* Fix 6: the write ring is full. Try to flush it now; if the socket took
+             * anything, keep parsing instead of waiting a whole loop pass for EPOLLOUT. */
+            uint32_t before = vr_conn_ring_buf_size(&conn->write_buf);
+            vr_write_status_t ws = reactor_drain_writes(reactor, manager, conn);
+            if (ws == VR_WR_CLOSED)
+            {
+                *closed = true;
+                return;
+            }
+            if (vr_conn_ring_buf_size(&conn->write_buf) < before)
+                continue;
+        }
+        if (blocked)
+        {
             /* Write ring is full. Resume (read + parse) when EPOLLOUT drains it. */
             conn->rx_pending = true;
             return;
         }
-        if (status == VR_READ_DRAINED)
+        if (status == VR_READ_DRAINED || status == VR_READ_EOF)
         {
             conn->rx_pending = false;
             return;
@@ -463,12 +508,24 @@ static void reactor_handle_client_event(vr_reactor_t *reactor, vr_connection_man
 {
     bool closed = false;
     bool rearm = false;
+
+    if (events & EPOLLERR)
+    {
+        reactor_close_connection(reactor, manager, conn, "socket error");
+        return;
+    }
+    if (events & EPOLLHUP)
+    {
+        /* Both directions are shut. Let the read path collect any data and the EOF,
+         * and the write path report the failure. */
+        events |= EPOLLIN | EPOLLOUT;
+    }
+
     if (events & EPOLLOUT)
     {
-        closed = reactor_drain_writes(reactor, manager, conn);
+        if (reactor_drain_writes(reactor, manager, conn) == VR_WR_CLOSED)
+            return;
     }
-    if (closed)
-        return;
     if ((events & EPOLLIN) || conn->rx_pending)
     {
         reactor_service_reads(reactor, manager, conn, &closed, &rearm);
@@ -480,20 +537,44 @@ static void reactor_handle_client_event(vr_reactor_t *reactor, vr_connection_man
     }
     if (closed)
         return;
+
     if (!vr_conn_ring_buf_empty(&conn->write_buf))
     {
-        vr_reactor_modify(reactor, conn, EPOLLIN | EPOLLOUT | EPOLLET);
+        if (reactor_drain_writes(reactor, manager, conn) == VR_WR_CLOSED)
+            return;
     }
-    else if (rearm)
+
+    bool out_pending = !vr_conn_ring_buf_empty(&conn->write_buf);
+    if (conn->peer_eof && !out_pending && conn->pending_response == NULL)
     {
-        /* EPOLL_CTL_MOD re-evaluates readiness, so leftover kernel data raises a fresh event. */
-        vr_reactor_modify(reactor, conn, EPOLLIN | EPOLLET);
+        reactor_close_connection(reactor, manager, conn, "peer closed, all replies flushed");
+        return;
     }
+    uint32_t want;
+    if (conn->peer_eof)
+    {
+        want = EPOLLOUT | EPOLLET;
+    }
+    else if (conn->pending_response != NULL)
+    {
+        want = EPOLLOUT | EPOLLET;
+    }
+    else if (out_pending)
+    {
+        want = EPOLLIN | EPOLLOUT | EPOLLET;
+    }
+    else
+    {
+        want = EPOLLIN | EPOLLET;
+    }
+    bool force = (rearm && (want & EPOLLIN)) || (out_pending);
+    reactor_set_interest(reactor, conn, want, force);
 }
 
 static void reactor_handle_listener_event(vr_reactor_t *reactor, vr_connection_manager_t *manager, vr_connection_t *listener_conn)
 {
     int listen_fd = listener_conn->net_conn.fd;
+    g_accept_backlog_pending = false;
     while (true)
     {
         vr_net_conn_t new_net_conn = {0};
@@ -523,12 +604,30 @@ static void reactor_handle_listener_event(vr_reactor_t *reactor, vr_connection_m
         }
         if (res == VR_EMPTY)
             break;
-        if (res == VR_INTERRUPTED)
+
+        int err = errno;
+        if (err == EINTR || err == ECONNABORTED || err == EPROTO || err == EPERM)
+            continue;
+        if ((err == EMFILE || err == ENFILE) && g_reserve_fd >= 0)
         {
-            vr_log(VR_LOG_INFO, "Stopped calling accept");
-            break;
+            close(g_reserve_fd);
+            g_reserve_fd = -1;
+            int fd = accept(listen_fd, NULL, NULL);
+            if (fd >= 0)
+            {
+                close(fd);
+            }
+            g_reserve_fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
+            if (fd >= 0)
+                continue;
+            if (errno == EAGAIN || errno == EWOULDBLOCK)
+                break;
         }
-        vr_perror("Error in socket accept");
+        if (err == EMFILE || err == ENFILE)
+            vr_log(VR_LOG_WARN, "accept(): out of file descriptors, retry deferred");
+        else
+            vr_perror("Error in socket accept, retry deferred");
+        g_accept_backlog_pending = true;
         break;
     }
 }
@@ -540,8 +639,8 @@ static vr_result_t reactor_bootstrap_listener(vr_reactor_t *reactor, int port, v
         vr_log(VR_LOG_ERROR, "Failed to create reactor, aborting startup");
         return VR_ERROR;
     }
-    int listen_fd = 0;
-    if (vr_tcp_server_create(port, &listen_fd) != VR_SUCCESS)
+    int listen_fd = -1;
+    if (vr_tcp_server_create((uint16_t)port, &listen_fd) != VR_SUCCESS)
     {
         vr_log(VR_LOG_ERROR, "Failed to create TCP server on port: %d", port);
         vr_reactor_destroy(reactor);
@@ -555,8 +654,7 @@ static vr_result_t reactor_bootstrap_listener(vr_reactor_t *reactor, int port, v
         vr_reactor_destroy(reactor);
         return VR_ERROR;
     }
-    vr_log(VR_LOG_INFO, "Set listening socket to non blocking");
-    vr_connection_t *listener_conn = malloc(sizeof(vr_connection_t));
+    vr_connection_t *listener_conn = calloc(1, sizeof(vr_connection_t));
     if (listener_conn == NULL)
     {
         vr_perror("Malloc failed while allocating mem for listener connection in reactor loop");
@@ -564,7 +662,6 @@ static vr_result_t reactor_bootstrap_listener(vr_reactor_t *reactor, int port, v
         vr_reactor_destroy(reactor);
         return VR_ERROR;
     }
-    memset(listener_conn, 0, sizeof(*listener_conn));
     listener_conn->net_conn.fd = listen_fd;
     listener_conn->type = VR_CONN_LISTENER;
 
@@ -576,6 +673,9 @@ static vr_result_t reactor_bootstrap_listener(vr_reactor_t *reactor, int port, v
         vr_reactor_destroy(reactor);
         return VR_ERROR;
     }
+    /* Fix 4: spare fd for the shed policy (harmless otherwise). */
+    g_reserve_fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
+    g_accept_backlog_pending = false;
     *out_listener_conn = listener_conn;
     *out_listen_fd = listen_fd;
     return VR_SUCCESS;
@@ -585,11 +685,18 @@ static void reactor_shutdown(vr_reactor_t *reactor, vr_connection_manager_t *man
 {
     while (manager->count > 0)
     {
-        vr_connection_destroy(manager, manager->slots[0]);
+        vr_connection_t *conn = manager->slots[0];
+        close(conn->net_conn.fd);
+        vr_connection_destroy(manager, conn);
     }
     vr_reactor_remove(reactor, listener_conn);
     close(listen_fd);
     free(listener_conn);
+    if (g_reserve_fd >= 0)
+    {
+        close(g_reserve_fd);
+        g_reserve_fd = -1;
+    }
     vr_reactor_destroy(reactor);
 }
 
@@ -600,15 +707,23 @@ vr_result_t vr_reactor_loop(vr_reactor_t *reactor, vr_connection_manager_t *mana
     if (reactor_bootstrap_listener(reactor, port, &listener_conn, &listen_fd) != VR_SUCCESS)
         return VR_ERROR;
 
+    vr_result_t result = VR_SUCCESS;
     while (running_status == RUNNING)
     {
-        if (vr_reactor_wait(reactor, -1) != VR_SUCCESS)
+        int timeout = g_accept_backlog_pending ? 100 : -1;
+        vr_result_t waited = vr_reactor_wait(reactor, timeout);
+        if (waited == VR_INTERRUPTED)
+            continue;
+        if (waited != VR_SUCCESS)
+        {
+            result = VR_ERROR;
             break;
+        }
+        g_fd_released = false;
         for (int i = 0; i < reactor->ready_events; i++)
         {
             vr_connection_t *ready_conn = reactor->events[i].data.ptr;
             uint32_t events = reactor->events[i].events;
-            vr_log(VR_LOG_INFO, "Ready fd: %d", ready_conn->net_conn.fd);
             switch (ready_conn->type)
             {
                 case VR_CONN_LISTENER:
@@ -619,27 +734,12 @@ vr_result_t vr_reactor_loop(vr_reactor_t *reactor, vr_connection_manager_t *mana
                     break;
             }
         }
+        if (g_accept_backlog_pending && (g_fd_released || reactor->ready_events == 0))
+        {
+            reactor_handle_listener_event(reactor, manager, listener_conn);
+        }
         reactor->ready_events = 0;
     }
     reactor_shutdown(reactor, manager, listener_conn, listen_fd);
-    return VR_SUCCESS;
-}
-
-vr_result_t vr_reactor_modify(vr_reactor_t *reactor, vr_connection_t *conn, uint32_t events)
-{
-    if (reactor == NULL || conn == NULL)
-        return VR_ERROR;
-
-    struct epoll_event ev = {0};
-    ev.events = events;
-    ev.data.ptr = conn;
-
-    if (epoll_ctl(reactor->epoll_fd, EPOLL_CTL_MOD, conn->net_conn.fd, &ev) == -1)
-    {
-        vr_perror("Error modifying reactor events");
-
-        return VR_ERROR;
-    }
-
-    return VR_SUCCESS;
+    return result;
 }

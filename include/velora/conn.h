@@ -67,6 +67,8 @@ typedef struct vr_connection
     //so unread kernel data may exist that edge-triggered epoll will not announce again
     bool rx_pending;
     vr_packet_t *pending_response; //response parked while the write ring is full
+    uint32_t armed_events; //epoll interest currently registered, so unchanged masks skip EPOLL_CTL_MOD (Fix 1, Fix 6)
+    bool peer_eof; //peer sent FIN (shutdown(SHUT_WR)): stop reading, finish parsing and flushing, then close (Fix 2)
     uint16_t active_streams; //0 is the default stream, 1-255 are user streams
     uint64_t streams_bitmap[4]; // bitmask for checking if stream is assigned
 } vr_connection_t;

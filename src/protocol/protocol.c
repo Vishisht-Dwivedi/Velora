@@ -18,6 +18,8 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, const vr_packet_vi
             if (pkt->header.type == VR_PKT_CONNECT) 
             {
                 response = calloc(1, sizeof(vr_packet_t));
+                if (response == NULL)
+                    return NULL; /* stay in INIT; the client can retry CONNECT */
                 response->header.flags = VR_FLAG_NONE;
                 response->header.magic = VR_MAGIC;
                 response->header.payload_len = 0;

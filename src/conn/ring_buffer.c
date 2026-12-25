@@ -61,7 +61,7 @@ vr_result_t vr_conn_ring_buf_push(vr_connection_ring_buf_t *buf, uint8_t data)
     }
     buf->count++;
     buf->data[buf->write_pos] = data;
-    buf->write_pos = (buf->write_pos + 1) % buf->capacity;
+    buf->write_pos = (buf->write_pos + 1) & (buf->capacity - 1);
     return VR_SUCCESS;
 }
 
@@ -76,7 +76,7 @@ vr_result_t vr_conn_ring_buf_pop(vr_connection_ring_buf_t *buf, uint8_t *data)
     }
     buf->count--;
     *data = buf->data[buf->read_pos];
-    buf->read_pos = (buf->read_pos + 1) % buf->capacity;
+    buf->read_pos = (buf->read_pos + 1) & (buf->capacity - 1);
     return VR_SUCCESS;
 }
 
@@ -147,19 +147,14 @@ uint32_t vr_conn_ring_buf_contiguous_read(vr_connection_ring_buf_t *buf, uint8_t
     return buf->capacity - buf->read_pos;
 }
 
-/* Advance read_pos past `count` bytes. Caller has validated count <= buf->count
- * and that the bytes are not pinned. */
 static void ring_advance_read(vr_connection_ring_buf_t *buf, uint32_t count)
 {
-    buf->read_pos = (buf->read_pos + count) % buf->capacity;
+    buf->read_pos = (buf->read_pos + count) & (buf->capacity - 1);
     buf->count -= count;
     if (buf->count == 0)
     {
-        buf->read_pos = 0;
-        buf->write_pos = 0;
-    }
-    if (buf->state == VR_CONN_RING_BUF_FULL)
         buf->state = VR_CONN_RING_BUF_ACTIVE;
+    }
 }
 
 vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t count)
@@ -265,7 +260,7 @@ vr_result_t vr_conn_ring_buf_commit(vr_connection_ring_buf_t *buf, uint32_t coun
     if (buf->capacity == 0 || count > buf->capacity - buf->count)
         return VR_ERROR;
 
-    buf->write_pos = (buf->write_pos + count) % buf->capacity;
+    buf->write_pos = (buf->write_pos + count)&(buf->capacity - 1);;
     buf->count += count;
     if (buf->count == buf->capacity)
         buf->state = VR_CONN_RING_BUF_FULL;

@@ -25,7 +25,7 @@ vr_result_t vr_log_init(void)
     return VR_SUCCESS;
 }
 
-void vr_log(vr_log_level_t type, const char *fmt, ...)
+void (vr_log)(vr_log_level_t type, const char *fmt, ...)
 {
     if (log_ptr == NULL)
         return;
@@ -89,7 +89,7 @@ vr_result_t vr_log_init(void)
     return VR_SUCCESS;
 }
 
-void vr_log(vr_log_level_t type, const char *fmt, ...)
+void (vr_log)(vr_log_level_t type, const char *fmt, ...)
 {
     (void)type;
     (void)fmt;

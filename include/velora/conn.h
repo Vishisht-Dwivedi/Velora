@@ -11,6 +11,16 @@
 #define VR_CONNECTION_BUFFER_INITIAL_SIZE 4096
 #define VR_CONNECTION_BUFFER_MAX_SIZE 65536
 
+// Ring indices are wrapped with a mask.
+// Capacity doubles from INITIAL up to MAX.
+_Static_assert(
+    (VR_CONNECTION_BUFFER_INITIAL_SIZE &
+     (VR_CONNECTION_BUFFER_INITIAL_SIZE - 1)) == 0 &&
+    (VR_CONNECTION_BUFFER_MAX_SIZE &
+     (VR_CONNECTION_BUFFER_MAX_SIZE - 1)) == 0,
+    "ring sizes must be powers of two"
+);
+
 typedef enum
 {
     VR_CONN_RING_BUF_UNALLOC,

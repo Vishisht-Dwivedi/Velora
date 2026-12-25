@@ -15,7 +15,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 1.06
+   "secs": 1.071
   },
   {
    "group": "handshake",
@@ -23,7 +23,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.001
+   "secs": 0.0
   },
   {
    "group": "handshake",
@@ -39,7 +39,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.001
+   "secs": 0.0
   },
   {
    "group": "handshake",
@@ -55,7 +55,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.001
+   "secs": 0.0
   },
   {
    "group": "ping",
@@ -63,7 +63,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.002
+   "secs": 0.001
   },
   {
    "group": "ping",
@@ -71,7 +71,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.001
+   "secs": 0.003
   },
   {
    "group": "ping",
@@ -87,7 +87,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.756
+   "secs": 1.479
   },
   {
    "group": "streams",
@@ -95,7 +95,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.0
+   "secs": 0.001
   },
   {
    "group": "streams",
@@ -111,7 +111,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.0
+   "secs": 0.001
   },
   {
    "group": "streams",
@@ -159,7 +159,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "documents current behavior",
-   "secs": 0.0
+   "secs": 0.001
   },
   {
    "group": "publish",
@@ -167,7 +167,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "34 sizes",
-   "secs": 0.091
+   "secs": 0.11
   },
   {
    "group": "publish",
@@ -191,7 +191,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.02
+   "secs": 0.002
   },
   {
    "group": "publish",
@@ -199,7 +199,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "4000 frames",
-   "secs": 0.022
+   "secs": 0.034
   },
   {
    "group": "framing",
@@ -207,7 +207,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "43 split points",
-   "secs": 0.125
+   "secs": 0.119
   },
   {
    "group": "framing",
@@ -215,7 +215,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.047
+   "secs": 0.046
   },
   {
    "group": "framing",
@@ -223,7 +223,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "747 replies",
-   "secs": 0.048
+   "secs": 0.073
   },
   {
    "group": "framing",
@@ -231,7 +231,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.006
+   "secs": 0.026
   },
   {
    "group": "framing",
@@ -279,7 +279,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.0
+   "secs": 0.001
   },
   {
    "group": "invalid",
@@ -303,7 +303,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.001
+   "secs": 0.003
   },
   {
    "group": "invalid",
@@ -311,7 +311,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.001
+   "secs": 0.002
   },
   {
    "group": "invalid",
@@ -319,7 +319,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.005
+   "secs": 0.011
   },
   {
    "group": "invalid",
@@ -327,7 +327,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "PONG before violation dropped (0 bytes)",
-   "secs": 0.0
+   "secs": 0.001
   },
   {
    "group": "lifecycle",
@@ -335,7 +335,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.012
+   "secs": 0.104
   },
   {
    "group": "lifecycle",
@@ -351,7 +351,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.025
+   "secs": 0.054
   },
   {
    "group": "lifecycle",
@@ -359,7 +359,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.084
+   "secs": 0.155
   },
   {
    "group": "lifecycle",
@@ -367,7 +367,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.013
+   "secs": 0.034
   },
   {
    "group": "concurrency",
@@ -375,7 +375,7 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.04
+   "secs": 0.064
   },
   {
    "group": "concurrency",
@@ -383,15 +383,15 @@
    "ok": true,
    "status": "PASS",
    "detail": "",
-   "secs": 0.829
+   "secs": 1.274
   },
   {
    "group": "concurrency",
    "name": "slow-drip client does not delay a fast client",
    "ok": true,
    "status": "PASS",
-   "detail": "worst fast-client RTT 0.08 ms",
-   "secs": 0.009
+   "detail": "worst fast-client RTT 0.53 ms",
+   "secs": 0.017
   },
   {
    "group": "signals",

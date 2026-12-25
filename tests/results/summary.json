@@ -3,144 +3,144 @@
   {
    "payload": 0,
    "pkts_per_seq": 64,
-   "velora_pps": 3993581.0,
-   "velora_pps_min": 3938555.0,
-   "velora_pps_max": 3998639.0,
-   "velora_gbps": 0.255589184,
-   "velora_wire_gbps": 0.27147525206629836,
-   "velora_cpu_norm_pps": 5104682.8545464855,
-   "velora_cpu_norm_gbps": 0.3266997026909751,
-   "cpu_ns_per_pkt": 192.8847194371401,
-   "ref_pps": 4883251.0,
-   "ref_cpu_norm_pps": 6997247.6772185145,
-   "ref_cpu_norm_gbps": 0.44782385134198494,
-   "pct_of_ref": 81.78119453618092,
+   "velora_pps": 5474963.0,
+   "velora_pps_min": 2759638.0,
+   "velora_pps_max": 5623781.0,
+   "velora_gbps": 0.350397632,
+   "velora_wire_gbps": 0.37217649034254147,
+   "velora_cpu_norm_pps": 7568921.684843055,
+   "velora_cpu_norm_gbps": 0.4844109878299555,
+   "cpu_ns_per_pkt": 130.08659636190296,
+   "ref_pps": 4675805.0,
+   "ref_cpu_norm_pps": 6652342.720906632,
+   "ref_cpu_norm_gbps": 0.4257499341380244,
+   "pct_of_ref": 117.09134576826878,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 16,
    "pkts_per_seq": 64,
-   "velora_pps": 3703230.0,
-   "velora_pps_min": 3502889.0,
-   "velora_pps_max": 3882463.0,
-   "velora_gbps": 0.71102016,
-   "velora_wire_gbps": 0.7552134019889503,
-   "velora_cpu_norm_pps": 4687726.046290578,
-   "velora_cpu_norm_gbps": 0.900043400887791,
-   "cpu_ns_per_pkt": 210.04115144774465,
-   "ref_pps": 4718261.0,
-   "ref_cpu_norm_pps": 6578900.263536756,
-   "ref_cpu_norm_gbps": 1.2631488505990571,
-   "pct_of_ref": 78.4871799164989,
+   "velora_pps": 4163431.0,
+   "velora_pps_min": 4124626.0,
+   "velora_pps_max": 4253241.0,
+   "velora_gbps": 0.799378752,
+   "velora_wire_gbps": 0.8490638954254143,
+   "velora_cpu_norm_pps": 6183330.074126886,
+   "velora_cpu_norm_gbps": 1.1871993742323623,
+   "cpu_ns_per_pkt": 159.23709630675708,
+   "ref_pps": 4103689.0,
+   "ref_cpu_norm_pps": 6095797.540821651,
+   "ref_cpu_norm_gbps": 1.170393127837757,
+   "pct_of_ref": 101.45581207542774,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 64,
    "pkts_per_seq": 64,
-   "velora_pps": 3640657.0,
-   "velora_pps_min": 3593969.0,
-   "velora_pps_max": 3695636.0,
-   "velora_gbps": 2.097018432,
-   "velora_wire_gbps": 2.2273579754254147,
-   "velora_cpu_norm_pps": 4646981.27468728,
-   "velora_cpu_norm_gbps": 2.6766612142198736,
-   "cpu_ns_per_pkt": 211.88281104375767,
-   "ref_pps": 4439359.0,
-   "ref_cpu_norm_pps": 6196142.484467418,
-   "ref_cpu_norm_gbps": 3.5689780710532326,
-   "pct_of_ref": 82.00861881186,
+   "velora_pps": 3419603.0,
+   "velora_pps_min": 2620718.0,
+   "velora_pps_max": 3532172.0,
+   "velora_gbps": 1.969691328,
+   "velora_wire_gbps": 2.0921168939668506,
+   "velora_cpu_norm_pps": 5327617.024695814,
+   "velora_cpu_norm_gbps": 3.0687074062247888,
+   "cpu_ns_per_pkt": 184.81342728770383,
+   "ref_pps": 4175828.0,
+   "ref_cpu_norm_pps": 6022429.172208217,
+   "ref_cpu_norm_gbps": 3.468919203191933,
+   "pct_of_ref": 81.89041790035414,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 256,
    "pkts_per_seq": 64,
-   "velora_pps": 3046712.0,
-   "velora_pps_min": 2862017.0,
-   "velora_pps_max": 3146165.0,
-   "velora_gbps": 6.434655744,
-   "velora_wire_gbps": 6.834599816486188,
-   "velora_cpu_norm_pps": 3824351.128104142,
-   "velora_cpu_norm_gbps": 8.077029582555948,
-   "cpu_ns_per_pkt": 257.4594517758993,
-   "ref_pps": 3718293.0,
-   "ref_cpu_norm_pps": 5184726.196356302,
-   "ref_cpu_norm_gbps": 10.95014172670451,
-   "pct_of_ref": 81.93845939521172,
+   "velora_pps": 3094623.0,
+   "velora_pps_min": 2660055.0,
+   "velora_pps_max": 3485363.0,
+   "velora_gbps": 6.535843776,
+   "velora_wire_gbps": 6.942077159867403,
+   "velora_cpu_norm_pps": 4399433.332731034,
+   "velora_cpu_norm_gbps": 9.291603198727943,
+   "cpu_ns_per_pkt": 223.80508167552537,
+   "ref_pps": 4084348.0,
+   "ref_cpu_norm_pps": 5596702.494681805,
+   "ref_cpu_norm_gbps": 11.820235668767973,
+   "pct_of_ref": 75.76785817467072,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 1024,
    "pkts_per_seq": 64,
-   "velora_pps": 1623920.0,
-   "velora_pps_min": 1608371.0,
-   "velora_pps_max": 1634494.0,
-   "velora_gbps": 13.40708352,
-   "velora_wire_gbps": 14.240396722209946,
-   "velora_cpu_norm_pps": 2044611.0628381625,
-   "velora_cpu_norm_gbps": 16.88030893479187,
-   "cpu_ns_per_pkt": 481.56604455239795,
-   "ref_pps": 1937997.0,
-   "ref_cpu_norm_pps": 2619088.401520794,
-   "ref_cpu_norm_gbps": 21.623193842955672,
-   "pct_of_ref": 83.79373136284525,
+   "velora_pps": 1779404.0,
+   "velora_pps_min": 1740319.0,
+   "velora_pps_max": 1866079.0,
+   "velora_gbps": 14.690759424,
+   "velora_wire_gbps": 15.603859111955801,
+   "velora_cpu_norm_pps": 2321287.1150456304,
+   "velora_cpu_norm_gbps": 19.164546421816723,
+   "cpu_ns_per_pkt": 424.1679025350186,
+   "ref_pps": 2130188.0,
+   "ref_cpu_norm_pps": 2909240.4460446467,
+   "ref_cpu_norm_gbps": 24.0186891225446,
+   "pct_of_ref": 83.53272105560636,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 4096,
    "pkts_per_seq": 31,
-   "velora_pps": 642542.0,
-   "velora_pps_min": 624417.0,
-   "velora_pps_max": 681485.0,
-   "velora_gbps": 21.095938944,
-   "velora_wire_gbps": 22.407150618696132,
-   "velora_cpu_norm_pps": 790029.4910595065,
-   "velora_cpu_norm_gbps": 25.93824825046572,
-   "cpu_ns_per_pkt": 1226.2203456182663,
-   "ref_pps": 653602.0,
-   "ref_cpu_norm_pps": 957267.8336015563,
-   "ref_cpu_norm_gbps": 31.429017512806293,
-   "pct_of_ref": 98.3078387153038,
+   "velora_pps": 641077.0,
+   "velora_pps_min": 640950.0,
+   "velora_pps_max": 647820.0,
+   "velora_gbps": 21.047840064,
+   "velora_wire_gbps": 22.356062167425414,
+   "velora_cpu_norm_pps": 807967.6175768636,
+   "velora_cpu_norm_gbps": 26.527192820283584,
+   "cpu_ns_per_pkt": 1198.995721527303,
+   "ref_pps": 719768.0,
+   "ref_cpu_norm_pps": 1048387.2611684707,
+   "ref_cpu_norm_gbps": 34.42065055868323,
+   "pct_of_ref": 89.06717164419646,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 16384,
    "pkts_per_seq": 7,
-   "velora_pps": 161691.0,
-   "velora_pps_min": 159875.0,
-   "velora_pps_max": 164464.0,
-   "velora_gbps": 21.203510976,
-   "velora_wire_gbps": 22.521408757657458,
-   "velora_cpu_norm_pps": 203233.01572668352,
-   "velora_cpu_norm_gbps": 26.65116475033437,
-   "cpu_ns_per_pkt": 4305.409557250921,
-   "ref_pps": 155088.0,
-   "ref_cpu_norm_pps": 233987.5751840409,
-   "ref_cpu_norm_gbps": 30.684194659334388,
-   "pct_of_ref": 104.25758279170536,
+   "velora_pps": 147942.0,
+   "velora_pps_min": 145872.0,
+   "velora_pps_max": 149935.0,
+   "velora_gbps": 19.400522112,
+   "velora_wire_gbps": 20.606355668685083,
+   "velora_cpu_norm_pps": 187264.7528044785,
+   "velora_cpu_norm_gbps": 24.55715062376809,
+   "cpu_ns_per_pkt": 4672.517219453464,
+   "ref_pps": 179201.0,
+   "ref_cpu_norm_pps": 263604.1638443283,
+   "ref_cpu_norm_gbps": 34.567995629889836,
+   "pct_of_ref": 82.55645894833177,
    "errors": 0,
    "all_conns_alive": true
   },
   {
    "payload": 65535,
    "pkts_per_seq": 1,
-   "velora_pps": 23193.0,
-   "velora_pps_min": 23068.0,
-   "velora_pps_max": 23565.0,
-   "velora_gbps": 12.161110392,
-   "velora_wire_gbps": 12.916980513049724,
-   "velora_cpu_norm_pps": 28871.126441144348,
-   "velora_cpu_norm_gbps": 15.138401922655392,
-   "cpu_ns_per_pkt": 17318.340557971726,
-   "ref_pps": 32145.0,
-   "ref_cpu_norm_pps": 46592.16949905175,
-   "ref_cpu_norm_gbps": 24.430324523810793,
-   "pct_of_ref": 72.15118992067195,
+   "velora_pps": 21648.0,
+   "velora_pps_min": 21231.0,
+   "velora_pps_max": 22419.0,
+   "velora_gbps": 11.350998912,
+   "velora_wire_gbps": 12.056516800176796,
+   "velora_cpu_norm_pps": 27605.05623251705,
+   "velora_cpu_norm_gbps": 14.47454560518292,
+   "cpu_ns_per_pkt": 18112.623853706587,
+   "ref_pps": 36756.0,
+   "ref_cpu_norm_pps": 52283.30182757987,
+   "ref_cpu_norm_gbps": 27.41443561348054,
+   "pct_of_ref": 58.896506692784854,
    "errors": 0,
    "all_conns_alive": true
   }
@@ -148,22 +148,24 @@
  "line_rate": [
   {
    "payload": 0,
-   "measured_wire_gbps": 0.27147525206629836,
-   "est_wire_gbps": 0.34700562343834235,
+   "measured_wire_gbps": 0.37217649034254147,
+   "est_wire_gbps": 0.5145194055818174,
    "sustains": [],
    "est_sustains": []
   },
   {
    "payload": 16,
-   "measured_wire_gbps": 0.7552134019889503,
-   "est_wire_gbps": 0.9559853249761205,
+   "measured_wire_gbps": 0.8490638954254143,
+   "est_wire_gbps": 1.2609893905865837,
    "sustains": [],
-   "est_sustains": []
+   "est_sustains": [
+    "1 GbE"
+   ]
   },
   {
    "payload": 64,
-   "measured_wire_gbps": 2.2273579754254147,
-   "est_wire_gbps": 2.843028278639617,
+   "measured_wire_gbps": 2.0921168939668506,
+   "est_wire_gbps": 3.2594419825785392,
    "sustains": [
     "1 GbE"
    ],
@@ -173,8 +175,8 @@
   },
   {
    "payload": 256,
-   "measured_wire_gbps": 6.834599816486188,
-   "est_wire_gbps": 8.579054901913707,
+   "measured_wire_gbps": 6.942077159867403,
+   "est_wire_gbps": 9.86911997212954,
    "sustains": [
     "1 GbE"
    ],
@@ -184,8 +186,8 @@
   },
   {
    "payload": 1024,
-   "measured_wire_gbps": 14.240396722209946,
-   "est_wire_gbps": 17.929499407258216,
+   "measured_wire_gbps": 15.603859111955801,
+   "est_wire_gbps": 20.355712981183785,
    "sustains": [
     "1 GbE",
     "10 GbE"
@@ -197,8 +199,8 @@
   },
   {
    "payload": 4096,
-   "measured_wire_gbps": 22.407150618696132,
-   "est_wire_gbps": 27.55043218868527,
+   "measured_wire_gbps": 22.356062167425414,
+   "est_wire_gbps": 28.17598242927911,
    "sustains": [
     "1 GbE",
     "10 GbE"
@@ -211,8 +213,8 @@
   },
   {
    "payload": 16384,
-   "measured_wire_gbps": 22.521408757657458,
-   "est_wire_gbps": 28.307659796971176,
+   "measured_wire_gbps": 20.606355668685083,
+   "est_wire_gbps": 26.083492858670805,
    "sustains": [
     "1 GbE",
     "10 GbE"
@@ -225,8 +227,8 @@
   },
   {
    "payload": 65535,
-   "measured_wire_gbps": 12.916980513049724,
-   "est_wire_gbps": 16.079324694091156,
+   "measured_wire_gbps": 12.056516800176796,
+   "est_wire_gbps": 15.374206588930477,
    "sustains": [
     "1 GbE",
     "10 GbE"
@@ -241,55 +243,55 @@
   "publish": [
    {
     "conns": 1,
-    "velora": 1464550.0,
-    "lo": 1442464.0,
-    "hi": 1485275.0,
-    "ref": 1666474.0,
+    "velora": 1643880.0,
+    "lo": 1641243.0,
+    "hi": 1678356.0,
+    "ref": 1670285.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 10,
-    "velora": 2359282.0,
-    "lo": 2185693.0,
-    "hi": 2708787.0,
-    "ref": 4579508.0,
+    "velora": 4596200.0,
+    "lo": 3828024.0,
+    "hi": 4662719.0,
+    "ref": 4698316.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 100,
-    "velora": 3412820.0,
-    "lo": 2949436.0,
-    "hi": 3447813.0,
-    "ref": 4421225.0,
+    "velora": 3873390.0,
+    "lo": 3619553.0,
+    "hi": 4224152.0,
+    "ref": 4674182.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 1000,
-    "velora": 2730210.0,
-    "lo": 2545718.0,
-    "hi": 3158686.0,
-    "ref": 4286457.0,
+    "velora": 4332665.0,
+    "lo": 3994417.0,
+    "hi": 4414625.0,
+    "ref": 4448201.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 5000,
-    "velora": 2608756.0,
-    "lo": 2297276.0,
-    "hi": 2634298.0,
-    "ref": 3649948.0,
+    "velora": 4317664.0,
+    "lo": 4301179.0,
+    "hi": 4396087.0,
+    "ref": 3853798.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 10000,
-    "velora": 3057443.0,
-    "lo": 2639748.0,
-    "hi": 3316418.0,
-    "ref": 3476983.0,
+    "velora": 3815652.0,
+    "lo": 3797756.0,
+    "hi": 3961022.0,
+    "ref": 3863826.0,
     "alive_ok": true,
     "errors": 0
    }
@@ -297,55 +299,55 @@
   "pingpong": [
    {
     "conns": 1,
-    "velora": 341349.0,
-    "lo": 307924.0,
-    "hi": 351335.0,
-    "ref": 317264.0,
+    "velora": 345208.0,
+    "lo": 331262.0,
+    "hi": 360207.0,
+    "ref": 303496.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 10,
-    "velora": 426048.0,
-    "lo": 424509.0,
-    "hi": 439650.0,
-    "ref": 410691.0,
+    "velora": 447132.0,
+    "lo": 388396.0,
+    "hi": 451516.0,
+    "ref": 373503.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 100,
-    "velora": 440794.0,
-    "lo": 396246.0,
-    "hi": 457164.0,
-    "ref": 404654.0,
+    "velora": 486867.0,
+    "lo": 479920.0,
+    "hi": 488204.0,
+    "ref": 363480.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 1000,
-    "velora": 424855.0,
-    "lo": 407142.0,
-    "hi": 448438.0,
-    "ref": 388144.0,
+    "velora": 406078.0,
+    "lo": 401769.0,
+    "hi": 413958.0,
+    "ref": 441708.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 5000,
-    "velora": 368710.0,
-    "lo": 367431.0,
-    "hi": 438819.0,
-    "ref": 373491.0,
+    "velora": 406989.0,
+    "lo": 398104.0,
+    "hi": 411252.0,
+    "ref": 410323.0,
     "alive_ok": true,
     "errors": 0
    },
    {
     "conns": 10000,
-    "velora": 422871.0,
-    "lo": 411753.0,
-    "hi": 429012.0,
-    "ref": 316042.0,
+    "velora": 367277.0,
+    "lo": 362780.0,
+    "hi": 390052.0,
+    "ref": 385963.0,
     "alive_ok": true,
     "errors": 0
    }
@@ -355,73 +357,73 @@
   "publish": [
    {
     "depth": 1,
-    "pps": 89164.0
+    "pps": 86382.0
    },
    {
     "depth": 2,
-    "pps": 182705.0
+    "pps": 164724.0
    },
    {
     "depth": 4,
-    "pps": 363632.0
+    "pps": 348910.0
    },
    {
     "depth": 8,
-    "pps": 428959.0
+    "pps": 499165.0
    },
    {
     "depth": 16,
-    "pps": 884784.0
+    "pps": 1223130.0
    },
    {
     "depth": 32,
-    "pps": 1532741.0
+    "pps": 2263534.0
    },
    {
     "depth": 64,
-    "pps": 2668805.0
+    "pps": 3984259.0
    },
    {
     "depth": 128,
-    "pps": 3882111.0
+    "pps": 5669230.0
    },
    {
     "depth": 256,
-    "pps": 4935053.0
+    "pps": 10768202.0
    }
   ],
   "pingpong": [
    {
     "depth": 1,
-    "mps": 81391.0
+    "mps": 80593.0
    },
    {
     "depth": 2,
-    "mps": 53518.0
+    "mps": 52987.0
    },
    {
     "depth": 4,
-    "mps": 102309.0
+    "mps": 103108.0
    },
    {
     "depth": 8,
-    "mps": 205188.0
+    "mps": 205209.0
    },
    {
     "depth": 16,
-    "mps": 410709.0
+    "mps": 409455.0
    },
    {
     "depth": 32,
-    "mps": 454416.0
+    "mps": 432596.0
    },
    {
     "depth": 64,
-    "mps": 462916.0
+    "mps": 458284.0
    },
    {
     "depth": 128,
-    "mps": 480309.0
+    "mps": 466443.0
    }
   ]
  },
@@ -429,104 +431,104 @@
   "idle": [
    {
     "conns": 1,
-    "p50_us": 30.0,
-    "p99_us": 91.5,
-    "p999_us": 254.0,
-    "max_us": 1961.55,
-    "rate": 27683.5
+    "p50_us": 32.0,
+    "p99_us": 94.5,
+    "p999_us": 386.0,
+    "max_us": 2192.25,
+    "rate": 26891.0
    },
    {
     "conns": 10,
-    "p50_us": 103.0,
-    "p99_us": 298.5,
-    "p999_us": 811.5,
-    "max_us": 2599.55,
-    "rate": 82545.5
+    "p50_us": 127.5,
+    "p99_us": 297.5,
+    "p999_us": 653.5,
+    "max_us": 2282.7,
+    "rate": 77849.0
    },
    {
     "conns": 100,
-    "p50_us": 1198.5,
-    "p99_us": 3045.0,
-    "p999_us": 4254.5,
-    "max_us": 5589.45,
-    "rate": 77392.5
+    "p50_us": 1279.5,
+    "p99_us": 2749.0,
+    "p999_us": 3941.0,
+    "max_us": 5667.65,
+    "rate": 77579.0
    },
    {
     "conns": 1000,
-    "p50_us": 12335.0,
-    "p99_us": 26948.5,
-    "p999_us": 28846.0,
-    "max_us": 29431.65,
-    "rate": 74293.5
+    "p50_us": 14027.0,
+    "p99_us": 29363.5,
+    "p999_us": 32978.0,
+    "max_us": 35277.899999999994,
+    "rate": 67865.0
    },
    {
     "conns": 10000,
-    "p50_us": 169193.5,
-    "p99_us": 207364.5,
-    "p999_us": 208554.5,
-    "max_us": 208767.2,
-    "rate": 56722.0
+    "p50_us": 181219.0,
+    "p99_us": 271344.0,
+    "p999_us": 275260.0,
+    "max_us": 275736.45,
+    "rate": 51896.5
    }
   ],
   "loaded": {
-   "p50_us": 20739.0,
-   "p99_us": 36447.5,
-   "p999_us": 39984.0,
-   "rate": 43.5
+   "p50_us": 14171.0,
+   "p99_us": 21827.5,
+   "p999_us": 23170.5,
+   "rate": 68.5
   },
   "ref_idle": [
    {
     "conns": 1,
-    "p50_us": 32.5,
-    "p99_us": 109.5,
-    "p999_us": 386.5,
-    "rate": 26622.5
+    "p50_us": 25.0,
+    "p99_us": 59.0,
+    "p999_us": 96.0,
+    "rate": 33094.0
    },
    {
     "conns": 10,
-    "p50_us": 139.0,
-    "p99_us": 446.5,
-    "p999_us": 1135.0,
-    "rate": 68226.5
+    "p50_us": 89.5,
+    "p99_us": 149.0,
+    "p999_us": 231.0,
+    "rate": 103466.0
    },
    {
     "conns": 100,
-    "p50_us": 1086.5,
-    "p99_us": 2535.5,
-    "p999_us": 4686.5,
-    "rate": 83805.0
+    "p50_us": 885.5,
+    "p99_us": 2244.0,
+    "p999_us": 2834.5,
+    "rate": 100138.0
    },
    {
     "conns": 1000,
-    "p50_us": 12012.0,
-    "p99_us": 20500.0,
-    "p999_us": 24150.5,
-    "rate": 78204.5
+    "p50_us": 10022.0,
+    "p99_us": 15497.0,
+    "p999_us": 17057.0,
+    "rate": 94634.5
    },
    {
     "conns": 10000,
-    "p50_us": 159145.5,
-    "p99_us": 208364.5,
-    "p999_us": 212904.5,
-    "rate": 59738.0
+    "p50_us": 134577.0,
+    "p99_us": 156813.5,
+    "p999_us": 158631.0,
+    "rate": 72015.5
    }
   ],
   "ref_loaded": {
-   "p50_us": 13769.0,
-   "p99_us": 21933.0,
-   "p999_us": 23875.5,
-   "rate": 73.5
+   "p50_us": 113.5,
+   "p99_us": 16285.5,
+   "p999_us": 18312.5,
+   "rate": 276.5
   }
  },
  "soak": {
   "secs": 60,
-  "mean_pps": 949680.5084745763,
-  "min_pps": 685049.0,
-  "max_pps": 1052045.0,
-  "cv_pct": 7.973167508752409,
-  "rss_first": 17908,
-  "rss_last": 17908,
-  "rss_max": 17908,
+  "mean_pps": 1079746.8953963192,
+  "min_pps": 440045.0,
+  "max_pps": 1236002.0,
+  "cv_pct": 16.113530339796633,
+  "rss_first": 17896,
+  "rss_last": 17896,
+  "rss_max": 17896,
   "fds_first": 1006,
   "fds_last": 1006,
   "errors": 0
@@ -549,27 +551,27 @@
   }
  },
  "stress_metrics": {
-  "conns_10k_open_secs": 0.64,
+  "conns_10k_open_secs": 0.96,
   "bytes_per_conn": {
-   "idle": 231,
-   "active": 8455
+   "idle": 558,
+   "active": 12370
   },
   "leak_waves_rss_kib": [
-   2448,
-   2448,
-   2448,
-   2448,
-   2448
+   54988,
+   91172,
+   126816,
+   162468,
+   198140
   ],
-  "churn_conn_per_s": 9906,
+  "churn_conn_per_s": 5489,
   "slow_drip_p50_p99_ms": [
-   0.055,
-   0.371
+   0.073,
+   0.166
   ],
-  "stall_rss_growth_kib": 188,
+  "stall_rss_growth_kib": 12840,
   "stall_cpu_s_per_2s": 0.0,
-  "500_stalled_rss_kib": 38148,
-  "flood_quiet_p99_ms": 0.75
+  "500_stalled_rss_kib": 193116,
+  "flood_quiet_p99_ms": 6.044
  },
  "env": {
   "cpu": "Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz",

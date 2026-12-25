@@ -42,6 +42,7 @@ vr_packet_t *vr_protocol_handle_packet(vr_connection_t *conn, const vr_packet_vi
         }
         case VR_PROTO_ESTABILISHED:
         {
+            if (pkt->header.type == VR_PKT_PUBLISH || pkt->header.type == VR_PKT_ERROR) break;
             response = calloc(1, sizeof(vr_packet_t));
             if (response == NULL)
                 return NULL;

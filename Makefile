@@ -1,7 +1,7 @@
 CC = gcc
 
 DEBUG_FLAGS = -DVR_DEBUG -g
-RELEASE_FLAGS = -O3
+RELEASE_FLAGS = -O3 -flto
 SAN_FLAGS = -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined
 
 CFLAGS = -Wall -Wextra -Iinclude -pthread

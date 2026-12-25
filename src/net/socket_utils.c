@@ -115,7 +115,7 @@ ssize_t vr_socket_recv_ring_buf(int fd, vr_connection_ring_buf_t *buf, int flags
             }
             return received_len;
         }
-        buf->write_pos = (buf->write_pos + received_len) % buf->capacity;
+        buf->write_pos = (buf->write_pos + received_len) & (buf->capacity - 1);
         buf->count += received_len;
         return received_len;
     }
@@ -131,7 +131,7 @@ ssize_t vr_socket_recv_ring_buf(int fd, vr_connection_ring_buf_t *buf, int flags
         }
         return received_len;
     }
-    buf->write_pos = (buf->write_pos + received_len) % buf->capacity;
+    buf->write_pos = (buf->write_pos + received_len) & (buf->capacity - 1);
     buf->count += received_len;
     return received_len;
 }

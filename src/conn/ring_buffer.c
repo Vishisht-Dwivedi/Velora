@@ -153,8 +153,11 @@ static void ring_advance_read(vr_connection_ring_buf_t *buf, uint32_t count)
     buf->count -= count;
     if (buf->count == 0)
     {
-        buf->state = VR_CONN_RING_BUF_ACTIVE;
+        buf->read_pos = 0;
+        buf->write_pos = 0;
     }
+    if (buf->state == VR_CONN_RING_BUF_FULL)
+        buf->state = VR_CONN_RING_BUF_ACTIVE;
 }
 
 vr_result_t vr_conn_ring_buf_consume(vr_connection_ring_buf_t *buf, uint32_t count)

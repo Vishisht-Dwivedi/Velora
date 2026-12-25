@@ -9,7 +9,7 @@
 #include "velora/parser.h"
 #define VR_REACTOR_MAX_EVENTS 1024
 #ifndef VR_READ_BUDGET_BYTES
-#define VR_READ_BUDGET_BYTES (256 * 1024)
+#define VR_READ_BUDGET_BYTES (64 * 1024)
 #endif
 
 typedef struct

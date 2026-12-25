@@ -8,46 +8,46 @@
    "conns": 1,
    "runs": [
     {
-     "publish_pps": 1539931.0,
-     "total_pps": 1563992.0,
+     "publish_pps": 1485275.0,
+     "total_pps": 1508482.0,
      "errors": 0,
      "alive": 1,
      "established": 1,
-     "sequences": 72185,
+     "sequences": 69623,
      "runtime": 3.0,
      "server_cpu_s": 1.5,
-     "wall_s": 2.999626874923706,
+     "wall_s": 3.0000274181365967,
      "server_alive_after": true,
-     "server_cpu_util": 0.5000621952482512,
+     "server_cpu_util": 0.49999543035233096,
      "rss_mib": 1.6171875
     },
     {
-     "publish_pps": 1550301.0,
-     "total_pps": 1574525.0,
+     "publish_pps": 1464550.0,
+     "total_pps": 1487433.0,
      "errors": 0,
      "alive": 1,
      "established": 1,
-     "sequences": 72671,
+     "sequences": 68651,
      "runtime": 3.0,
-     "server_cpu_s": 1.52,
-     "wall_s": 3.000011682510376,
+     "server_cpu_s": 1.49,
+     "wall_s": 3.000030517578125,
      "server_alive_after": true,
-     "server_cpu_util": 0.5066646936281531,
-     "rss_mib": 1.58984375
+     "server_cpu_util": 0.4966616143634607,
+     "rss_mib": 1.609375
     },
     {
-     "publish_pps": 1499844.0,
-     "total_pps": 1523280.0,
+     "publish_pps": 1442464.0,
+     "total_pps": 1465002.0,
      "errors": 0,
      "alive": 1,
      "established": 1,
-     "sequences": 70306,
+     "sequences": 67616,
      "runtime": 3.0,
-     "server_cpu_s": 1.54,
-     "wall_s": 2.9999582767486572,
+     "server_cpu_s": 1.49,
+     "wall_s": 3.0000152587890625,
      "server_alive_after": true,
-     "server_cpu_util": 0.5133404727445229,
-     "rss_mib": 1.61328125
+     "server_cpu_util": 0.4966641405022151,
+     "rss_mib": 1.6171875
     }
    ]
   },
@@ -55,45 +55,45 @@
    "conns": 10,
    "runs": [
     {
-     "publish_pps": 3903442.0,
-     "total_pps": 3964434.0,
+     "publish_pps": 2359282.0,
+     "total_pps": 2396146.0,
      "errors": 0,
      "alive": 10,
      "established": 10,
-     "sequences": 182974,
+     "sequences": 110592,
      "runtime": 3.0,
-     "server_cpu_s": 2.44,
-     "wall_s": 3.000056028366089,
+     "server_cpu_s": 2.04,
+     "wall_s": 2.9999706745147705,
      "server_alive_after": true,
-     "server_cpu_util": 0.8133181437044326,
-     "rss_mib": 1.75
+     "server_cpu_util": 0.6800066471749626,
+     "rss_mib": 1.7578125
     },
     {
-     "publish_pps": 3713801.0,
-     "total_pps": 3771829.0,
+     "publish_pps": 2185693.0,
+     "total_pps": 2219845.0,
      "errors": 0,
      "alive": 10,
      "established": 10,
-     "sequences": 174085,
+     "sequences": 102455,
      "runtime": 3.0,
-     "server_cpu_s": 2.43,
-     "wall_s": 2.9997479915618896,
+     "server_cpu_s": 1.95,
+     "wall_s": 2.9998939037323,
      "server_alive_after": true,
-     "server_cpu_util": 0.8100680479945128,
+     "server_cpu_util": 0.6500229883376606,
      "rss_mib": 1.75390625
     },
     {
-     "publish_pps": 3862006.0,
-     "total_pps": 3922350.0,
+     "publish_pps": 2708787.0,
+     "total_pps": 2751112.0,
      "errors": 0,
      "alive": 10,
      "established": 10,
-     "sequences": 181032,
+     "sequences": 126975,
      "runtime": 3.0,
-     "server_cpu_s": 2.43,
-     "wall_s": 3.000014066696167,
+     "server_cpu_s": 2.21,
+     "wall_s": 2.9997267723083496,
      "server_alive_after": true,
-     "server_cpu_util": 0.8099962020098433,
+     "server_cpu_util": 0.7367337653553563,
      "rss_mib": 1.75390625
     }
    ]
@@ -102,46 +102,46 @@
    "conns": 100,
    "runs": [
     {
-     "publish_pps": 3664152.0,
-     "total_pps": 3721405.0,
+     "publish_pps": 2949436.0,
+     "total_pps": 2995521.0,
      "errors": 0,
      "alive": 100,
      "established": 100,
-     "sequences": 171758,
+     "sequences": 138258,
      "runtime": 3.0,
-     "server_cpu_s": 2.41,
-     "wall_s": 2.999603748321533,
+     "server_cpu_s": 2.25,
+     "wall_s": 2.9999873638153076,
      "server_alive_after": true,
-     "server_cpu_util": 0.803439454744163,
-     "rss_mib": 1.84765625
+     "server_cpu_util": 0.7500031590594792,
+     "rss_mib": 1.83984375
     },
     {
-     "publish_pps": 3701389.0,
-     "total_pps": 3759223.0,
+     "publish_pps": 3447813.0,
+     "total_pps": 3501685.0,
      "errors": 0,
      "alive": 100,
      "established": 100,
-     "sequences": 173503,
+     "sequences": 161617,
      "runtime": 3.0,
-     "server_cpu_s": 2.41,
-     "wall_s": 2.999652862548828,
+     "server_cpu_s": 2.36,
+     "wall_s": 3.0009219646453857,
      "server_alive_after": true,
-     "server_cpu_util": 0.8034262997859708,
-     "rss_mib": 1.95703125
+     "server_cpu_util": 0.7864249813236571,
+     "rss_mib": 1.83203125
     },
     {
-     "publish_pps": 3762719.0,
-     "total_pps": 3821512.0,
+     "publish_pps": 3412820.0,
+     "total_pps": 3466145.0,
      "errors": 0,
      "alive": 100,
      "established": 100,
-     "sequences": 176378,
+     "sequences": 159976,
      "runtime": 3.0,
-     "server_cpu_s": 2.41,
-     "wall_s": 3.000056743621826,
+     "server_cpu_s": 2.36,
+     "wall_s": 3.0000367164611816,
      "server_alive_after": true,
-     "server_cpu_util": 0.8033181389397727,
-     "rss_mib": 1.84765625
+     "server_cpu_util": 0.7866570389124558,
+     "rss_mib": 1.83984375
     }
    ]
   },
@@ -149,46 +149,46 @@
    "conns": 1000,
    "runs": [
     {
-     "publish_pps": 3384594.0,
-     "total_pps": 3437478.0,
+     "publish_pps": 3158686.0,
+     "total_pps": 3208040.0,
      "errors": 0,
      "alive": 1000,
      "established": 1000,
-     "sequences": 158653,
+     "sequences": 148064,
      "runtime": 3.0,
-     "server_cpu_s": 2.4,
-     "wall_s": 3.000014543533325,
+     "server_cpu_s": 2.33,
+     "wall_s": 3.00003719329834,
      "server_alive_after": true,
-     "server_cpu_util": 0.7999961217432477,
-     "rss_mib": 17.48828125
+     "server_cpu_util": 0.7766570378543611,
+     "rss_mib": 17.48046875
     },
     {
-     "publish_pps": 3481044.0,
-     "total_pps": 3535436.0,
+     "publish_pps": 2730210.0,
+     "total_pps": 2772869.0,
      "errors": 0,
      "alive": 1000,
      "established": 1000,
-     "sequences": 163174,
+     "sequences": 127979,
      "runtime": 3.0,
-     "server_cpu_s": 2.39,
-     "wall_s": 3.0000274181365967,
+     "server_cpu_s": 2.3200000000000003,
+     "wall_s": 3.0000174045562744,
      "server_alive_after": true,
-     "server_cpu_util": 0.7966593856947141,
-     "rss_mib": 17.484375
+     "server_cpu_util": 0.7733288468515223,
+     "rss_mib": 1.83984375
     },
     {
-     "publish_pps": 3498965.0,
-     "total_pps": 3553636.0,
+     "publish_pps": 2545718.0,
+     "total_pps": 2585495.0,
      "errors": 0,
      "alive": 1000,
      "established": 1000,
-     "sequences": 164014,
+     "sequences": 119331,
      "runtime": 3.0,
-     "server_cpu_s": 2.38,
-     "wall_s": 3.000011682510376,
+     "server_cpu_s": 2.29,
+     "wall_s": 3.0000646114349365,
      "server_alive_after": true,
-     "server_cpu_util": 0.7933302439703978,
-     "rss_mib": 17.48828125
+     "server_cpu_util": 0.7633168936667296,
+     "rss_mib": 17.48046875
     }
    ]
   },
@@ -196,46 +196,46 @@
    "conns": 5000,
    "runs": [
     {
-     "publish_pps": 3313943.0,
-     "total_pps": 3365723.0,
+     "publish_pps": 2297276.0,
+     "total_pps": 2333171.0,
      "errors": 0,
      "alive": 5000,
      "established": 5000,
-     "sequences": 155351,
+     "sequences": 107685,
      "runtime": 3.0,
-     "server_cpu_s": 2.46,
-     "wall_s": 3.0001533031463623,
+     "server_cpu_s": 2.29,
+     "wall_s": 2.9998011589050293,
      "server_alive_after": true,
-     "server_cpu_util": 0.8199580992811649,
+     "server_cpu_util": 0.7633839306988878,
      "rss_mib": 81.05859375
     },
     {
-     "publish_pps": 3440212.0,
-     "total_pps": 3493965.0,
+     "publish_pps": 2634298.0,
+     "total_pps": 2675459.0,
      "errors": 0,
      "alive": 5000,
      "established": 5000,
-     "sequences": 161260,
+     "sequences": 123560,
      "runtime": 3.0,
-     "server_cpu_s": 2.4699999999999998,
-     "wall_s": 3.0000765323638916,
+     "server_cpu_s": 2.33,
+     "wall_s": 3.002149820327759,
      "server_alive_after": true,
-     "server_cpu_util": 0.823312329987055,
-     "rss_mib": 81.05859375
+     "server_cpu_util": 0.7761105006230579,
+     "rss_mib": 81.0546875
     },
     {
-     "publish_pps": 3405180.0,
-     "total_pps": 3458385.0,
+     "publish_pps": 2608756.0,
+     "total_pps": 2649518.0,
      "errors": 0,
      "alive": 5000,
      "established": 5000,
-     "sequences": 159620,
+     "sequences": 122286,
      "runtime": 3.0,
-     "server_cpu_s": 2.46,
-     "wall_s": 3.0000808238983154,
+     "server_cpu_s": 2.34,
+     "wall_s": 3.000148057937622,
      "server_alive_after": true,
-     "server_cpu_util": 0.819977908729628,
-     "rss_mib": 81.05859375
+     "server_cpu_util": 0.7799615068359577,
+     "rss_mib": 81.0546875
     }
    ]
   },
@@ -243,46 +243,46 @@
    "conns": 10000,
    "runs": [
     {
-     "publish_pps": 3493582.0,
-     "total_pps": 3548169.0,
+     "publish_pps": 3057443.0,
+     "total_pps": 3105216.0,
      "errors": 0,
      "alive": 10000,
      "established": 10000,
-     "sequences": 163762,
+     "sequences": 143318,
      "runtime": 3.0,
-     "server_cpu_s": 2.46,
-     "wall_s": 3.0001156330108643,
+     "server_cpu_s": 2.4,
+     "wall_s": 3.000133514404297,
      "server_alive_after": true,
-     "server_cpu_util": 0.8199683948618962,
-     "rss_mib": 157.69140625
-    },
-    {
-     "publish_pps": 3528654.0,
-     "total_pps": 3583789.0,
-     "errors": 0,
-     "alive": 10000,
-     "established": 10000,
-     "sequences": 165407,
-     "runtime": 3.0,
-     "server_cpu_s": 2.4699999999999998,
-     "wall_s": 3.000131607055664,
-     "server_alive_after": true,
-     "server_cpu_util": 0.8232972160924845,
+     "server_cpu_util": 0.7999643977433255,
      "rss_mib": 160.51953125
     },
     {
-     "publish_pps": 3560039.0,
-     "total_pps": 3615664.0,
+     "publish_pps": 2639748.0,
+     "total_pps": 2680994.0,
      "errors": 0,
      "alive": 10000,
      "established": 10000,
-     "sequences": 166885,
+     "sequences": 123909,
      "runtime": 3.0,
-     "server_cpu_s": 2.44,
-     "wall_s": 3.0001657009124756,
+     "server_cpu_s": 2.2399999999999998,
+     "wall_s": 3.004791498184204,
      "server_alive_after": true,
-     "server_cpu_util": 0.8132884124559834,
-     "rss_mib": 160.515625
+     "server_cpu_util": 0.7454760176716528,
+     "rss_mib": 160.51953125
+    },
+    {
+     "publish_pps": 3316418.0,
+     "total_pps": 3368237.0,
+     "errors": 0,
+     "alive": 10000,
+     "established": 10000,
+     "sequences": 155465,
+     "runtime": 3.0,
+     "server_cpu_s": 2.41,
+     "wall_s": 3.000166893005371,
+     "server_alive_after": true,
+     "server_cpu_util": 0.8032886455812529,
+     "rss_mib": 160.51953125
     }
    ]
   }
@@ -292,37 +292,37 @@
    "conns": 1,
    "runs": [
     {
-     "msg_per_s": 366205.0,
+     "msg_per_s": 351335.0,
      "errors": 0,
      "alive": 1,
-     "completed": 1098618,
+     "completed": 1054006,
      "runtime": 3.0,
-     "server_cpu_s": 1.95,
-     "wall_s": 2.9995639324188232,
+     "server_cpu_s": 1.81,
+     "wall_s": 2.9999873638153076,
      "server_alive_after": true,
-     "server_cpu_util": 0.6500944950446634
+     "server_cpu_util": 0.6033358746211811
     },
     {
-     "msg_per_s": 353293.0,
+     "msg_per_s": 307924.0,
      "errors": 0,
      "alive": 1,
-     "completed": 1059882,
+     "completed": 923776,
      "runtime": 3.0,
-     "server_cpu_s": 1.93,
-     "wall_s": 2.9999170303344727,
+     "server_cpu_s": 1.65,
+     "wall_s": 2.9999806880950928,
      "server_alive_after": true,
-     "server_cpu_util": 0.6433511262092527
+     "server_cpu_util": 0.5500035405386912
     },
     {
-     "msg_per_s": 359188.0,
+     "msg_per_s": 341349.0,
      "errors": 0,
      "alive": 1,
-     "completed": 1077567,
+     "completed": 1024049,
      "runtime": 3.0,
-     "server_cpu_s": 1.95,
-     "wall_s": 2.999844789505005,
+     "server_cpu_s": 1.79,
+     "wall_s": 2.9999523162841797,
      "server_alive_after": true,
-     "server_cpu_util": 0.6500336306805271
+     "server_cpu_util": 0.596676150578667
     }
    ]
   },
@@ -330,37 +330,37 @@
    "conns": 10,
    "runs": [
     {
-     "msg_per_s": 492665.0,
+     "msg_per_s": 424509.0,
      "errors": 0,
      "alive": 10,
-     "completed": 1478103,
+     "completed": 1273529,
      "runtime": 3.0,
-     "server_cpu_s": 2.06,
-     "wall_s": 3.000004768371582,
+     "server_cpu_s": 1.83,
+     "wall_s": 3.000318765640259,
      "server_alive_after": true,
-     "server_cpu_util": 0.6866655752411283
+     "server_cpu_util": 0.6099351912060863
     },
     {
-     "msg_per_s": 485625.0,
+     "msg_per_s": 439650.0,
      "errors": 0,
      "alive": 10,
-     "completed": 1457006,
+     "completed": 1318952,
      "runtime": 3.0,
-     "server_cpu_s": 2.06,
-     "wall_s": 3.000169515609741,
+     "server_cpu_s": 1.83,
+     "wall_s": 2.9999208450317383,
      "server_alive_after": true,
-     "server_cpu_util": 0.6866278686193953
+     "server_cpu_util": 0.6100160952682201
     },
     {
-     "msg_per_s": 510628.0,
+     "msg_per_s": 426048.0,
      "errors": 0,
      "alive": 10,
-     "completed": 1531968,
+     "completed": 1278159,
      "runtime": 3.0,
-     "server_cpu_s": 2.09,
-     "wall_s": 3.000133752822876,
+     "server_cpu_s": 1.79,
+     "wall_s": 2.999992847442627,
      "server_alive_after": true,
-     "server_cpu_util": 0.6966356076736525
+     "server_cpu_util": 0.596668089234247
     }
    ]
   },
@@ -368,37 +368,37 @@
    "conns": 100,
    "runs": [
     {
-     "msg_per_s": 505665.0,
+     "msg_per_s": 457164.0,
      "errors": 0,
      "alive": 100,
-     "completed": 1518087,
+     "completed": 1371831,
      "runtime": 3.0,
-     "server_cpu_s": 2.05,
-     "wall_s": 3.002065420150757,
+     "server_cpu_s": 1.82,
+     "wall_s": 2.9996490478515625,
      "server_alive_after": true,
-     "server_cpu_util": 0.6828632001953687
+     "server_cpu_util": 0.6067376452933846
     },
     {
-     "msg_per_s": 517815.0,
+     "msg_per_s": 440794.0,
      "errors": 0,
      "alive": 100,
-     "completed": 1553540,
+     "completed": 1322392,
      "runtime": 3.0,
-     "server_cpu_s": 2.09,
-     "wall_s": 3.000170946121216,
+     "server_cpu_s": 1.81,
+     "wall_s": 3.0000462532043457,
      "server_alive_after": true,
-     "server_cpu_util": 0.6966269714404326
+     "server_cpu_util": 0.603324031443429
     },
     {
-     "msg_per_s": 504250.0,
+     "msg_per_s": 396246.0,
      "errors": 0,
      "alive": 100,
-     "completed": 1514137,
+     "completed": 1188741,
      "runtime": 3.0,
-     "server_cpu_s": 2.08,
-     "wall_s": 3.0027294158935547,
+     "server_cpu_s": 1.78,
+     "wall_s": 3.000027656555176,
      "server_alive_after": true,
-     "server_cpu_util": 0.6927031083754951
+     "server_cpu_util": 0.593327863531735
     }
    ]
   },
@@ -406,37 +406,37 @@
    "conns": 1000,
    "runs": [
     {
-     "msg_per_s": 472924.0,
+     "msg_per_s": 407142.0,
      "errors": 0,
      "alive": 1000,
-     "completed": 1432399,
-     "runtime": 3.03,
-     "server_cpu_s": 2.1100000000000003,
-     "wall_s": 3.028536081314087,
+     "completed": 1221426,
+     "runtime": 3.0,
+     "server_cpu_s": 1.79,
+     "wall_s": 2.997929096221924,
      "server_alive_after": true,
-     "server_cpu_util": 0.6967062446502099
+     "server_cpu_util": 0.597078830935598
     },
     {
-     "msg_per_s": 489741.0,
+     "msg_per_s": 448438.0,
      "errors": 0,
      "alive": 1000,
-     "completed": 1469242,
-     "runtime": 3.0,
-     "server_cpu_s": 1.9699999999999998,
-     "wall_s": 2.9999396800994873,
+     "completed": 1355709,
+     "runtime": 3.02,
+     "server_cpu_s": 1.96,
+     "wall_s": 3.0231916904449463,
      "server_alive_after": true,
-     "server_cpu_util": 0.6566798702881481
+     "server_cpu_util": 0.6483214432597001
     },
     {
-     "msg_per_s": 472389.0,
+     "msg_per_s": 424855.0,
      "errors": 0,
      "alive": 1000,
-     "completed": 1417199,
+     "completed": 1274588,
      "runtime": 3.0,
-     "server_cpu_s": 1.9599999999999997,
-     "wall_s": 3.000314235687256,
+     "server_cpu_s": 1.8099999999999998,
+     "wall_s": 2.9998886585235596,
      "server_alive_after": true,
-     "server_cpu_util": 0.6532649069510013
+     "server_cpu_util": 0.6033557261724569
     }
    ]
   },
@@ -444,37 +444,37 @@
    "conns": 5000,
    "runs": [
     {
-     "msg_per_s": 465837.0,
+     "msg_per_s": 368710.0,
      "errors": 0,
      "alive": 5000,
-     "completed": 1409024,
+     "completed": 1114112,
      "runtime": 3.02,
-     "server_cpu_s": 2.04,
-     "wall_s": 3.024688243865967,
+     "server_cpu_s": 1.8399999999999999,
+     "wall_s": 3.0216755867004395,
      "server_alive_after": true,
-     "server_cpu_util": 0.6744496739910623
+     "server_cpu_util": 0.608933668491267
     },
     {
-     "msg_per_s": 452034.0,
+     "msg_per_s": 438819.0,
      "errors": 0,
      "alive": 5000,
-     "completed": 1359872,
-     "runtime": 3.01,
-     "server_cpu_s": 2.02,
-     "wall_s": 3.0083119869232178,
+     "completed": 1327104,
+     "runtime": 3.02,
+     "server_cpu_s": 1.9300000000000002,
+     "wall_s": 3.024393081665039,
      "server_alive_after": true,
-     "server_cpu_util": 0.6714729086546558
+     "server_cpu_util": 0.6381445625240831
     },
     {
-     "msg_per_s": 462423.0,
+     "msg_per_s": 367431.0,
      "errors": 0,
      "alive": 5000,
-     "completed": 1392640,
-     "runtime": 3.01,
-     "server_cpu_s": 2.02,
-     "wall_s": 3.01164174079895,
+     "completed": 1114112,
+     "runtime": 3.03,
+     "server_cpu_s": 1.8099999999999998,
+     "wall_s": 3.0322835445404053,
      "server_alive_after": true,
-     "server_cpu_util": 0.6707305097531686
+     "server_cpu_util": 0.5969098777912395
     }
    ]
   },
@@ -482,37 +482,37 @@
    "conns": 10000,
    "runs": [
     {
-     "msg_per_s": 440711.0,
+     "msg_per_s": 422871.0,
      "errors": 0,
      "alive": 10000,
-     "completed": 1327104,
-     "runtime": 3.01,
-     "server_cpu_s": 2.0300000000000002,
-     "wall_s": 3.0113883018493652,
-     "server_alive_after": true,
-     "server_cpu_util": 0.6741076860640419
-    },
-    {
-     "msg_per_s": 450310.0,
-     "errors": 0,
-     "alive": 10000,
-     "completed": 1359872,
+     "completed": 1277952,
      "runtime": 3.02,
-     "server_cpu_s": 2.02,
-     "wall_s": 3.0198209285736084,
+     "server_cpu_s": 1.9100000000000001,
+     "wall_s": 3.022118091583252,
      "server_alive_after": true,
-     "server_cpu_util": 0.6689138355479022
+     "server_cpu_util": 0.6320070699154492
     },
     {
-     "msg_per_s": 446965.0,
+     "msg_per_s": 411753.0,
      "errors": 0,
      "alive": 10000,
-     "completed": 1343488,
-     "runtime": 3.01,
-     "server_cpu_s": 2.02,
-     "wall_s": 3.005826711654663,
+     "completed": 1245184,
+     "runtime": 3.02,
+     "server_cpu_s": 1.92,
+     "wall_s": 3.0240790843963623,
      "server_alive_after": true,
-     "server_cpu_util": 0.672028095354845
+     "server_cpu_util": 0.6349040307533002
+    },
+    {
+     "msg_per_s": 429012.0,
+     "errors": 0,
+     "alive": 10000,
+     "completed": 1294336,
+     "runtime": 3.02,
+     "server_cpu_s": 1.93,
+     "wall_s": 3.017085313796997,
+     "server_alive_after": true,
+     "server_cpu_util": 0.63969023055934
     }
    ]
   }
@@ -520,7 +520,7 @@
  "env": {
   "cpu": "Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz",
   "logical_cpus": 4,
-  "kernel": "7.3.6-arch1-2",
+  "kernel": "7.3.9-arch1-1",
   "gcc": "gcc (GCC) 16.2.1 20260810",
   "python": "3.14.10",
   "mem_mib": 7829,

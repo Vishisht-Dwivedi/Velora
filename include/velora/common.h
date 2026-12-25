@@ -10,7 +10,7 @@
 #include <string.h>
 #include <sys/types.h>
 #include <signal.h>
-
+#include <assert.h>
 
 enum State
 {

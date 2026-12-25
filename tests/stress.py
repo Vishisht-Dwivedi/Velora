@@ -7,7 +7,8 @@ stress.py -- robustness, resource-lifecycle and overload tests for Velora.
   churn     sustained connect/handshake/close rate
   abuse     RST storms, 2,000 slow-drip clients with a latency probe
   overload  non-reading clients: bounded memory, zero busy-spin, no data loss
-  limits    fd exhaustion (server started with RLIMIT_NOFILE=128), then recovery
+  limits    fd exhaustion (server started with RLIMIT_NOFILE=64): surplus connections are shed
+  startup   a second instance on a busy port must exit non-zero
   shutdown  SIGTERM / SIGINT with thousands of connections open -> exit code 0
 
     python3 tests/stress.py [substring-filter]
@@ -20,6 +21,7 @@ import resource
 import signal
 import socket
 import struct
+import subprocess
 import sys
 import threading
 import time
@@ -229,11 +231,12 @@ def _():
     return "RSS +%d KiB while stalled; drained %d valid PONGs afterwards" % (rss - base, len(got) // 8)
 
 
-@test("overload", "KNOWN ISSUE: a stalled, still-sending client must not make the server spin (CPU idle)", known=True)
+@test("overload", "a stalled, still-sending client must not make the server spin (CPU idle)")
 def _():
-    # With the write ring full and a response parked, the handler ends with
-    # EPOLL_CTL_MOD(EPOLLIN|EPOLLOUT|EPOLLET). MOD re-evaluates readiness; unread
-    # bytes in the kernel buffer re-raise EPOLLIN at once -> 100% CPU busy loop.
+    # Regression test for Fix 1. Previously, with the write ring full and a response
+    # parked, the handler re-armed EPOLLIN|EPOLLOUT|EPOLLET; EPOLL_CTL_MOD re-evaluates
+    # readiness, so unread kernel bytes re-raised EPOLLIN at once (100% CPU busy loop).
+    # Now a blocked connection is armed for EPOLLOUT|EPOLLET only.
     s, stopper, th = stalled_client()
     time.sleep(1.5)
     c0 = SRV.cpu_seconds(); time.sleep(2.0); busy = SRV.cpu_seconds() - c0
@@ -291,6 +294,20 @@ def _():
     return "quiet-client RTT p50 %.3f ms p99 %.3f ms" % (lat[len(lat) // 2], p99)
 
 
+@test("startup", "a second instance on a busy port exits with a NON-ZERO status (Fix 5)")
+def _():
+    # main() now returns 1 when vr_reactor_loop() fails to start (previously it fell off the
+    # end of main and reported success). SRV already owns the port, so a second copy must fail.
+    try:
+        r = subprocess.run([SRV.binary], cwd=ROOT, capture_output=True, text=True, timeout=15,
+                           stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        raise AssertionError("second instance did not exit (it should fail fast on bind)")
+    assert r.returncode != 0, "second instance returned status 0 although it could not start"
+    assert alive(), "the first server was disturbed by the failed second instance"
+    return "second instance exit status %d" % r.returncode
+
+
 @test("shutdown", "SIGTERM with 3,000 live connections: prompt clean exit (code 0)")
 def _():
     socks = open_many(3000)
@@ -317,39 +334,50 @@ def _():
     assert rc == 0, "exit code %s\n%s" % (rc, srv.stderr_text()[-2000:])
 
 
-@test("limits", "KNOWN ISSUE: fd exhaustion -> queued connections are served once fds free up (edge-triggered accept)", known=True, own_server=False)
+@test("limits", "fd exhaustion (Fix 4, shed policy): surplus connections are closed promptly, not stranded; new connections work at once afterwards", own_server=False)
 def _():
-    # EMFILE makes the listener's accept loop `break`; with EPOLLET the leftover
-    # backlog is never announced again until a *new* connection arrives.
+    # At EMFILE the reactor closes its spare reserve fd, accepts one pending connection
+    # and closes it (the connection is *shed*), re-opens the reserve, and repeats until the
+    # backlog is empty. Previously the accept loop broke at EMFILE and, the listener being
+    # edge-triggered, left the rest of the backlog stranded.
     srv = ServerProcess(nofile=64).start()
+    holders = []
     try:
-        holders = []
-        for _i in range(150):                              # > 64 fds: the rest wait in the kernel backlog
+        good = connect()                                   # an established client stays untouched
+        for _i in range(150):                              # well past the 64-fd limit
             s = socket.socket(); s.setblocking(False)
             try: s.connect((HOST, PORT))
             except BlockingIOError: pass
             holders.append(s)
         time.sleep(1.0)
-        # free a bunch of server fds by closing half of the early clients
-        for s in holders[:40]: s.close()
-        time.sleep(1.0)
-        # a late client that was already queued (e.g. holders[-1]) must now get served
-        waiting = holders[-1]
-        waiting.setblocking(True); waiting.settimeout(3)
-        waiting.sendall(pkt(CONNECT))
-        try:
-            ok = recv_pkt(waiting)[0] == CONNECT_ACK
-        except (socket.timeout, Closed, OSError):
-            ok = False
-        assert ok, "queued connection never served after fds were freed"
+        hung = shed = 0
+        for s in holders[-40:]:                            # the last 40 are certainly beyond the limit
+            s.setblocking(True); s.settimeout(1.0)
+            try:
+                d = s.recv(1)
+                shed += 1 if d == b"" else 0               # clean close
+            except ConnectionResetError:
+                shed += 1                                  # reset also counts as shed
+            except socket.timeout:
+                hung += 1                                  # left hanging in the backlog
+        assert hung == 0, "%d surplus connections were left hanging (shed %d)" % (hung, shed)
+        good.sendall(pkt(PING)); assert recv_pkt(good)[0] == PONG   # existing client unaffected
+        good.close()
+        for s in holders:
+            try: s.close()
+            except OSError: pass
+        time.sleep(0.5)                                    # let the reactor see the EOFs and free its fds
+        assert srv.running(), "server died under fd exhaustion"
+        assert alive(), "a fresh connection was not served right after fds were freed"
+        return "%d surplus connections shed, 0 hung; fresh connection served on the first try" % shed
     finally:
-        for s in holders: 
+        for s in holders:
             try: s.close()
             except OSError: pass
         srv.stop()
 
 
-@test("limits", "fd exhaustion: no crash, existing clients unaffected, server eventually accepts again", own_server=False)
+@test("limits", "fd exhaustion: no crash, existing clients unaffected, server keeps accepting", own_server=False)
 def _():
     srv = ServerProcess(nofile=64).start()
     try:
@@ -364,7 +392,7 @@ def _():
         for s in socks: s.close()
         good.close()
         assert srv.running(), "server died under fd exhaustion"
-        # the stranded backlog drains only as fresh connections nudge the listener (see KNOWN ISSUE above)
+        # with the shed policy no nudging should be needed; the loop only tolerates scheduling delay
         tries = 0
         for tries in range(1, 41):
             time.sleep(0.2)
@@ -372,7 +400,7 @@ def _():
         else:
             raise AssertionError("server never accepted a new connection again")
         assert srv.running()
-        return "accepting again after %d fresh-connection nudges" % tries
+        return "accepting again after %d attempt(s)" % tries
     finally:
         srv.stop()
 

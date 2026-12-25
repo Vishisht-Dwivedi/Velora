@@ -489,11 +489,12 @@ def _():
 SRV = None   # set by main() when this script owns the server process
 
 
-@test("lifecycle", "KNOWN ISSUE: requests sent just before a half-close (SHUT_WR) are still answered", known=True)
+@test("lifecycle", "requests sent just before a half-close (SHUT_WR) are still answered")
 def _():
-    # The reactor treats recv()==0 as "close now": bytes already in the read ring
-    # are never parsed and queued responses are never flushed. Whether data and
-    # FIN land in the same epoll wakeup is a scheduling race, so use a burst
+    # Regression test for Fix 2 (peer_eof): recv()==0 no longer closes at once; the
+    # reactor finishes parsing the read ring, flushes the write ring, then closes.
+    # (Previously the unparsed bytes and queued replies were discarded.) Whether data
+    # and FIN land in the same epoll wakeup is a scheduling race, so use a burst
     # big enough (40 KB) that the FIN is almost always already queued.
     lost = []
     for _t in range(8):
@@ -593,10 +594,11 @@ def _():
 
 
 # ------------------------------------------------------------------ signals
-@test("signals", "KNOWN ISSUE: server survives SIGSTOP/SIGCONT (EINTR from epoll_wait is retried)", known=True)
+@test("signals", "server survives SIGSTOP/SIGCONT (EINTR from epoll_wait is retried)")
 def _():
-    # vr_reactor_wait() maps EINTR to VR_ERROR and the loop exits; any
-    # stop/continue (debugger attach, job control, strace -p) shuts the server down.
+    # Regression test for Fix 3: vr_reactor_wait() now returns VR_INTERRUPTED on EINTR
+    # and the loop continues. (Previously any stop/continue, debugger attach or
+    # strace -p shut the server down.)
     if SRV is None:
         return "skipped (external server)"
     import signal as _sig

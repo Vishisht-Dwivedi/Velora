@@ -76,6 +76,7 @@ typedef struct vr_connection
     //true while the reactor stopped reading before EAGAIN (ring full / response blocked),
     //so unread kernel data may exist that edge-triggered epoll will not announce again
     bool rx_pending;
+    bool peer_hup; //epoll reported a close or error: keep reading until recv says so
     vr_packet_t *pending_response; //response parked while the write ring is full
     uint32_t armed_events; //epoll interest currently registered, so unchanged masks skip EPOLL_CTL_MOD (Fix 1, Fix 6)
     bool peer_eof; //peer sent FIN (shutdown(SHUT_WR)): stop reading, finish parsing and flushing, then close (Fix 2)

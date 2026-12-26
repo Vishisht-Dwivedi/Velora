@@ -7,7 +7,28 @@
 #include <getopt.h>
 #include "velora/reactor.h"
 #include "velora/conn.h"
+#include <malloc.h>
+#include <stdlib.h>
+#include <stdio.h>
 
+#define PREALLOC_SIZE (64UL * 1024 * 1024)
+
+static void preallocate_heap(void)
+{
+    mallopt(M_MMAP_MAX, 0);
+    mallopt(M_TRIM_THRESHOLD, -1);
+
+    void *memory = malloc(PREALLOC_SIZE);
+    if (!memory)
+    {
+        perror("malloc");
+        exit(EXIT_FAILURE);
+    }
+    volatile char *p = memory;
+    for (size_t i = 0; i < PREALLOC_SIZE; i += 4096)
+        p[i] = 0;
+    free(memory);
+}
 
 void handle_shutdown(int signal)
 {
@@ -30,6 +51,7 @@ static void setup_signals(void)
 
 int main()
 {
+    preallocate_heap();
     setup_signals();
     vr_log_init();
     vr_reactor_t reactor;

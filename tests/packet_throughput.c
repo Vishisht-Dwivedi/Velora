@@ -25,10 +25,10 @@
 
 #define HEADER_SIZE         8
 
-#define DEFAULT_CLIENTS     10000
+#define DEFAULT_CLIENTS     15000
 #define DEFAULT_PACKETS     64
-#define DEFAULT_PAYLOAD     64
-#define DEFAULT_DURATION    30
+#define DEFAULT_PAYLOAD     128000
+#define DEFAULT_DURATION    5
 
 #define MAX_EVENTS          1024
 #define RX_BUFFER_SIZE      4096

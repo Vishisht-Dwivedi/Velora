@@ -327,6 +327,9 @@ static vr_read_status_t vr_reactor_read_some(vr_reactor_t *reactor, vr_connectio
         if (len > 0)
         {
             *budget = ((size_t)len >= *budget) ? 0 : *budget - (size_t)len;
+            //recv was offered all the free space, so room left over means the socket is drained
+            if (!conn->peer_hup && conn->read_buf.count < conn->read_buf.capacity)
+                return VR_READ_DRAINED;
             continue;
         }
         if (errno == EINTR)
@@ -474,6 +477,8 @@ static void vr_reactor_handle_client_event(vr_reactor_t *reactor, vr_connection_
     bool closed = false;
     bool rearm = false;
 
+    if (events & (EPOLLRDHUP | EPOLLHUP | EPOLLERR))
+        conn->peer_hup = true; //sticky: a later turn must still read through to the EOF
     if (events & EPOLLERR)
     {
         vr_reactor_close_connection(reactor, manager, conn);
@@ -523,11 +528,11 @@ static void vr_reactor_handle_client_event(vr_reactor_t *reactor, vr_connection_
     }
     else if (out_pending)
     {
-        want = EPOLLIN | EPOLLOUT | EPOLLET;
+        want = EPOLLIN | EPOLLOUT | EPOLLRDHUP | EPOLLET;
     }
     else
     {
-        want = EPOLLIN | EPOLLET;
+        want = EPOLLIN | EPOLLRDHUP | EPOLLET;
     }
     bool force = (rearm && (want & EPOLLIN)) || (out_pending);
     vr_reactor_set_interest(reactor, conn, want, force);
@@ -556,7 +561,7 @@ static void vr_reactor_handle_listener_event(vr_reactor_t *reactor, vr_connectio
                 vr_connection_destroy(manager, new_conn);
                 continue;
             }
-            if (vr_reactor_add(reactor, new_conn, EPOLLIN | EPOLLET) != VR_SUCCESS)
+            if (vr_reactor_add(reactor, new_conn, EPOLLIN | EPOLLRDHUP | EPOLLET) != VR_SUCCESS)
             {
                 close(new_conn->net_conn.fd);
                 vr_connection_destroy(manager, new_conn);

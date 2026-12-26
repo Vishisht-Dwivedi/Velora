@@ -60,3 +60,7 @@ docs/*
 
 # test logs
 tests/results/logs/
+
+# perf data
+perf.*
+report.*

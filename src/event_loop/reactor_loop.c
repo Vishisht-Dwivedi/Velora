@@ -1,6 +1,18 @@
 #include "velora/reactor_internal.h"
 
-volatile sig_atomic_t running_status = RUNNING;
+atomic_int running_status = RUNNING;
+
+void vr_reactor_request_stop(int stop_fd)
+{
+    atomic_store(&running_status, SHUTDOWN_REQUESTED);
+    if (stop_fd >= 0)
+    {
+        //nobody ever reads it, so it stays readable and wakes every reactor
+        uint64_t one = 1;
+        ssize_t ignored = write(stop_fd, &one, sizeof(one));
+        (void)ignored;
+    }
+}
 
 vr_result_t vr_reactor_bootstrap_listener(vr_reactor_t *reactor, int port, vr_connection_t **out_listener_conn, int *out_listen_fd)
 {
@@ -10,7 +22,7 @@ vr_result_t vr_reactor_bootstrap_listener(vr_reactor_t *reactor, int port, vr_co
         return VR_ERROR;
     }
     int listen_fd = -1;
-    if (vr_tcp_server_create((uint16_t)port, &listen_fd) != VR_SUCCESS)
+    if (vr_tcp_server_create((uint16_t)port, reactor->reuse_port, &listen_fd) != VR_SUCCESS)
     {
         vr_log(VR_LOG_ERROR, "Failed to create TCP server on port: %d", port);
         vr_reactor_destroy(reactor);
@@ -73,6 +85,14 @@ vr_result_t vr_reactor_loop(vr_reactor_t *reactor, vr_connection_manager_t *mana
         return VR_ERROR;
 
     vr_result_t result = VR_SUCCESS;
+    //level-triggered; data.ptr == NULL marks it as the stop signal
+    struct epoll_event stop_ev = {.events = EPOLLIN, .data.ptr = NULL};
+    if (reactor->stop_fd >= 0 && epoll_ctl(reactor->epoll_fd, EPOLL_CTL_ADD, reactor->stop_fd, &stop_ev) == -1)
+    {
+        vr_perror("Error on adding stop eventfd to reactor");
+        vr_reactor_shutdown(reactor, manager, listener_conn, listen_fd);
+        return VR_ERROR;
+    }
     while (running_status == RUNNING)
     {
         int timeout = reactor->accept_backlog_pending ? 100 : -1;
@@ -89,6 +109,8 @@ vr_result_t vr_reactor_loop(vr_reactor_t *reactor, vr_connection_manager_t *mana
         {
             vr_connection_t *ready_conn = reactor->events[i].data.ptr;
             uint32_t events = reactor->events[i].events;
+            if (ready_conn == NULL)
+                continue; // stop eventfd: the loop condition handles it
             switch (ready_conn->type)
             {
                 case VR_CONN_LISTENER:

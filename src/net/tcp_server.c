@@ -4,7 +4,7 @@
 #include "velora/logger.h"
 #include "velora/socket_utils.h"
 
-vr_result_t vr_tcp_server_create(uint16_t port, int *socket_fd)
+vr_result_t vr_tcp_server_create(uint16_t port, bool reuse_port, int *socket_fd)
 {
     if (socket_fd == NULL)
     {
@@ -21,6 +21,14 @@ vr_result_t vr_tcp_server_create(uint16_t port, int *socket_fd)
     //allow rapid rebinding after restart
     if((vr_socket_set_reuseaddr(*socket_fd)) == VR_ERROR)
     {
+        close(*socket_fd);
+        return VR_ERROR;
+    }
+    //the kernel spreads incoming connections across all listeners bound this way
+    int one = 1;
+    if (reuse_port && setsockopt(*socket_fd, SOL_SOCKET, SO_REUSEPORT, &one, sizeof(one)) == -1)
+    {
+        vr_perror("SO_REUSEPORT failed");
         close(*socket_fd);
         return VR_ERROR;
     }

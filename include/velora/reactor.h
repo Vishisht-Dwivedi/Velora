@@ -14,6 +14,10 @@
 
 typedef struct
 {
+    //set by the caller before vr_reactor_loop()
+    int stop_fd;     // eventfd shared by all reactors: wakes every epoll_wait on shutdown, -1 = none
+    bool reuse_port; // several reactors each bind their own listener to the same port
+    int fd_ceiling;  // shed clients whose fd is at or above this, 0 = off
     int reserve_fd;
     bool accept_backlog_pending;
     bool fd_released;
@@ -45,6 +49,8 @@ typedef enum
     VR_READ_CLOSED     /* connection was closed (and freed) */
 } vr_read_status_t;
 
+//ask every reactor to stop; safe to call from a signal handler or any thread
+void vr_reactor_request_stop(int stop_fd);
 vr_result_t vr_reactor_create(vr_reactor_t *reactor);
 vr_result_t vr_reactor_destroy(vr_reactor_t *reactor);
 vr_result_t vr_reactor_add(vr_reactor_t *reactor, vr_connection_t *conn, u_int32_t events);

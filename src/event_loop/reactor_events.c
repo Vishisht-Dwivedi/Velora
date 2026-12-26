@@ -77,12 +77,22 @@ void vr_reactor_handle_listener_event(vr_reactor_t *reactor, vr_connection_manag
 {
     int listen_fd = listener_conn->net_conn.fd;
     reactor->accept_backlog_pending = false;
+    //another thread may have taken the slot while the spare fd was being swapped: get it back
+    if (reactor->reserve_fd < 0)
+        reactor->reserve_fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
     while (true)
     {
         vr_net_conn_t new_net_conn = {0};
         vr_result_t res = vr_tcp_accept(listen_fd, &new_net_conn);
         if (res == VR_SUCCESS)
         {
+            /* The fd table is shared by all reactors. Keeping one slot per thread unused means
+               accept() itself never hits the limit, so no thread can steal another's spare fd. */
+            if (reactor->fd_ceiling > 0 && new_net_conn.fd >= reactor->fd_ceiling)
+            {
+                close(new_net_conn.fd);
+                continue;
+            }
             vr_connection_t *new_conn = vr_connection_create(manager, new_net_conn);
             if (new_conn == NULL)
             {

@@ -11,6 +11,7 @@
 #include <sys/types.h>
 #include <signal.h>
 #include <assert.h>
+#include <stdatomic.h>
 
 enum State
 {
@@ -28,7 +29,8 @@ typedef enum
 } vr_result_t;
 //VR_EMPTY is used to indicate empty socket
 
-extern volatile sig_atomic_t running_status;
+//read by every reactor thread and written from the signal handler; lock-free, so async-signal-safe
+extern atomic_int running_status;
 
 void handle_shutdown(int signal);
 #include "shared/utilities.h"
